@@ -254,6 +254,8 @@ export interface UiStrings {
 export interface SiteContent {
   name: string;
   role: string;
+  /** One-line status on the profile card. Leave empty to hide it. */
+  status: string;
   bio: string;
   age: string;
   yearsExp: string;
@@ -307,6 +309,7 @@ export const pageList: PageMeta[] = [
 export const content: SiteContent = {
   name: 'Muhammad Hamza',
   role: 'AI/ML Engineer',
+  status: 'Online',
   bio: "Hello I'm a passionate AI/ML engineer dedicated to building scalable and efficient digital solutions. I blend technical precision with creative problem-solving.",
 
   // Stats. Replace with plain numbers as strings, e.g. "24".

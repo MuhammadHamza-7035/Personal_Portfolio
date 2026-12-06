@@ -20,7 +20,7 @@ export default function ProfileCard({
   role,
   handle,
   image = "/profile.jpg",
-  status = "Online",
+  status,
   contactHref = "/contact",
   contactLabel = "Contact",
 }: Props) {
@@ -95,15 +95,14 @@ export default function ProfileCard({
         <div className="flex items-center justify-between gap-3 px-3 pb-2 pt-4">
           <div className="min-w-0">
             <p className="truncate text-sm font-semibold text-white">{handle}</p>
-            <p className="mt-0.5 flex items-center gap-1.5 text-xs text-white/55">
-                <span className="relative flex h-2 w-2">
-                {!reduce && (
-                    <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#22c55e] opacity-70" />
-                )}
-                <span className="relative inline-flex h-2 w-2 rounded-full bg-[#22c55e] shadow-[0_0_8px_rgba(34,197,94,0.8)]" />
+            {status ? (
+              <p className="mt-0.5 flex items-center gap-1.5 text-xs text-white/55">
+                <span aria-hidden="true" className="relative flex h-2 w-2">
+                  <span className="relative inline-flex h-2 w-2 rounded-full bg-success shadow-[0_0_8px_rgb(var(--success)/0.8)]" />
                 </span>
-              {status}
-            </p>
+                {status}
+              </p>
+            ) : null}
           </div>
 
           <Link

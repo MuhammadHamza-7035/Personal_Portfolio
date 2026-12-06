@@ -18,6 +18,7 @@
   --muted: 161 161 170;
   --accent: 255 31 61; /* #ff1f3d */
   --accent-glow: rgb(var(--accent) / 0.35);
+  --success: 34 197 94; /* #22c55e */
 
   --border-alpha: 0.09;
   --glass-alpha: 0.55;

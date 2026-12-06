@@ -70,8 +70,9 @@ export default function Hero() {
       {/* Right column: profile image with orbiting electrons and breathing red aura */}
         <ProfileCard
           name={content.name}
-          role="AI / ML Engineer"
-          handle="@muhammadhamza-7035]"
+          role={content.role}
+          handle="@muhammadhamza-7035"
+          status={content.status}
         />
     </section>
   );

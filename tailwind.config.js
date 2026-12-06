@@ -15,6 +15,7 @@ export default {
       muted: 'rgb(var(--muted) / <alpha-value>)',
       accent: 'rgb(var(--accent) / <alpha-value>)',
       'accent-glow': 'var(--accent-glow)',
+      success: 'rgb(var(--success) / <alpha-value>)',
     },
     borderRadius: {
       none: '0',
