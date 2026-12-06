@@ -487,10 +487,10 @@ export const content: SiteContent = {
       { id: 'game-4', title: 'Witcher 3 Wild Hunt', genre: 'RPG', note: 'The story is engaging and well-developed', image: '/media/games/G4.jpg' },
     ],
     animation: [
-      { id: 'anim-1', title: 'Naruto', genre: 'Shounen', note: 'Compeling Story', image: '/media/animation/A1.jpg' },
+      { id: 'anim-1', title: 'Naruto', genre: 'Shounen', note: 'Compelling Story', image: '/media/animation/A1.jpg' },
       { id: 'anim-2', title: 'Arcane', genre: 'Animation', note: 'Stunning Animation and Story', image: '/media/animation/A2.jpg' },
-      { id: 'anim-3', title: 'Coyboy Bebop', genre: 'Space Opera', note: 'Classic Animation', image: '/media/animation/A3.png' },
-      { id: 'anim-4', title: 'Howls Moving Castle', genre: 'Fantasy', note: 'Beautiful and Heart Warming', image: '/media/animation/A4.png' },
+      { id: 'anim-3', title: 'Cowboy Bebop', genre: 'Space Opera', note: 'Classic Animation', image: '/media/animation/A3.png' },
+      { id: 'anim-4', title: "Howl's Moving Castle", genre: 'Fantasy', note: 'Beautiful and Heart Warming', image: '/media/animation/A4.png' },
     ],
     moviesTv: [
       { id: 'mtv-1', title: 'The Mentalist', genre: 'Crime Drama', note: 'Great Mystery Crime Drama', image: '/media/movies-tv/M1.jpg' },
@@ -551,7 +551,7 @@ export const content: SiteContent = {
         { id: 'photo-6', title: 'Clouds', caption: '', src: '/photography/photo-6.jpeg', alt: '' },
         { id: 'photo-7', title: 'Church in Fog', caption: '', src: '/photography/photo-7.jpeg', alt: '' },
         { id: 'photo-8', title: 'Small Waterfall', caption: '', src: '/photography/photo-8.jpg', alt: '' },
-        { id: 'photo-9', title: 'View from a Resturant', caption: '', src: '/photography/photo-9.jpg', alt: '' },
+        { id: 'photo-9', title: 'View from a Restaurant', caption: '', src: '/photography/photo-9.jpg', alt: '' },
       ],
       // proficiency is a placeholder number from 0 to 100.
       languages: [
@@ -586,7 +586,7 @@ export const content: SiteContent = {
   },
 
   contact: {
-    currentPosition: ' CS Student at UET Peshawar',
+    currentPosition: 'CS Student at UET Peshawar',
     directLines: [
       {
         id: 'line-email',
@@ -604,11 +604,11 @@ export const content: SiteContent = {
         id: 'line-chat',
         label: 'WhatsApp',
         value: '0333-9818689',
-        href: 'https://wa.me/0333-9818689',
+        href: 'https://wa.me/923339818689',
       },
     ],
     from: 'Peshawar, Pakistan',
-    languages: ['English', 'Urdu', 'Pushto'],
+    languages: ['English', 'Urdu', 'Pashto'],
     availableForHire: true,
     formIntro: "I'm currently accepting new projects and collaborations. Drop a line and let's build something exceptional.",
     copyLabel: 'Copy',
