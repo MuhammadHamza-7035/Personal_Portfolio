@@ -228,7 +228,7 @@ export default function CircularGallery({ items }: { items: GalleryProject[] }) 
                 ))}
               </div>
               <div className="mt-4 flex justify-center gap-3">
-                {current.repoUrl && (
+                {current.repoUrl && !current.repoUrl.includes("[") && (
                   <a href={current.repoUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 rounded-full border border-white/10 px-4 py-2 text-sm text-white transition-colors duration-200 [@media(hover:hover)]:hover:border-[#ff1f3d]/60 [@media(hover:hover)]:hover:text-[#ff1f3d]">
                     Code <ArrowUpRight size={14} />
                   </a>

@@ -37,7 +37,7 @@ export default function Certifications() {
                 <h3 className="text-title text-text">{cert.title}</h3>
                 <p className="text-base text-muted">{cert.issuer}</p>
               </div>
-              {cert.credentialUrl ? (
+              {cert.credentialUrl && !cert.credentialUrl.includes('[') ? (
                 <a
                   href={cert.credentialUrl}
                   target="_blank"
