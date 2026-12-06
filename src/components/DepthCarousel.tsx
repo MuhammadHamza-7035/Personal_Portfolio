@@ -57,6 +57,9 @@ function Card({
             src={item.image}
             alt=""
             loading="lazy"
+            decoding="async"
+            width={600}
+            height={800}
             draggable={false}
             onError={() => setFailed(true)}
             className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 ease-[cubic-bezier(0.23,1,0.32,1)] [@media(hover:hover)]:group-hover:scale-[1.05]"

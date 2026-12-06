@@ -68,10 +68,15 @@ function Tile({
       <div className="relative h-full w-full overflow-hidden rounded-[1.25rem] border border-white/10 bg-[#141416] shadow-[0_24px_60px_-24px_rgba(0,0,0,0.9)] group-focus-visible:ring-2 group-focus-visible:ring-[#ff1f3d]">
         {photo.image && !failed ? (
           <img
-            src={photo.image}
+            // Only the active and adjacent slides fetch their image. Hidden
+            // slides keep the element but drop src so nothing is downloaded.
+            src={hidden ? undefined : photo.image}
             alt={isMain ? photo.title : ""}
-            draggable={false}
+            loading="lazy"
             decoding="async"
+            width={800}
+            height={1000}
+            draggable={false}
             onError={() => setFailed(true)}
             className="absolute inset-0 h-full w-full object-cover"
           />

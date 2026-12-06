@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { lazy, Suspense, useEffect } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import {
   BrowserRouter,
@@ -8,12 +8,15 @@ import {
   useLocation,
 } from 'react-router-dom';
 import Navbar from './components/Navbar';
-import Professional from './pages/Professional';
-import Personal from './pages/Personal';
-import Contact from './pages/Contact';
 import { content, pageList, pages } from './data/content';
 import { useReducedMotionSafe } from './lib/motion';
-import GridBackground from "./components/GridBackground";
+import ShapeGrid from "./components/ShapeGrid";
+
+// Route-level code splitting: each page ships in its own chunk and is fetched
+// on first navigation. Suspense below renders nothing while it loads.
+const Professional = lazy(() => import('./pages/Professional'));
+const Personal = lazy(() => import('./pages/Personal'));
+const Contact = lazy(() => import('./pages/Contact'));
 
 
 function Layout() {
@@ -34,8 +37,24 @@ function Layout() {
       >
         {content.ui.skipToContent}
       </a>
-
-      <GridBackground />
+      <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-0">
+        <ShapeGrid
+          shape="square"
+          direction="none"
+          speed={0.25}
+          intro={false}
+          cellSize={80}
+          lineColor="#26262b"
+          hoverColor="#ff1f3d"
+          hoverFillColor="#ff1f3d"
+          fillOpacity={0.1}
+          radius={2}
+          trail={0.25}
+          glow={0}
+          fade={1}
+          clickCascade={false}
+        />
+      </div>
       <Navbar />
 
       <main id="main" tabIndex={-1} className="relative z-10 focus:outline-none">
@@ -47,12 +66,14 @@ function Layout() {
             animate="animate"
             exit="exit"
           >
-            <Routes location={location}>
-              <Route path={pages.professional.path} element={<Professional />} />
-              <Route path={pages.personal.path} element={<Personal />} />
-              <Route path={pages.contact.path} element={<Contact />} />
-              <Route path="*" element={<Navigate to={pages.professional.path} replace />} />
-            </Routes>
+            <Suspense fallback={null}>
+              <Routes location={location}>
+                <Route path={pages.professional.path} element={<Professional />} />
+                <Route path={pages.personal.path} element={<Personal />} />
+                <Route path={pages.contact.path} element={<Contact />} />
+                <Route path="*" element={<Navigate to={pages.professional.path} replace />} />
+              </Routes>
+            </Suspense>
           </motion.div>
         </AnimatePresence>
       </main>

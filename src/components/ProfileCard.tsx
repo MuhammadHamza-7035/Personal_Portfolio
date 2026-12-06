@@ -74,6 +74,9 @@ export default function ProfileCard({
             <img
               src={image}
               alt={name}
+              width={400}
+              height={400}
+              fetchPriority="high"
               draggable={false}
               decoding="async"
               onError={() => setFailed(true)}

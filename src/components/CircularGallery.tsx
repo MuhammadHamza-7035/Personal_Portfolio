@@ -74,6 +74,9 @@ function GalleryCard({ item, i, m, cw, pos, spacing, onSelect }: CardProps) {
             src={item.image}
             alt=""
             loading="lazy"
+            decoding="async"
+            width={800}
+            height={1000}
             draggable={false}
             onError={() => setFailed(true)}
             className="absolute inset-0 h-full w-full object-cover"

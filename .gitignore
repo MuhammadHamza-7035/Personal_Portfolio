@@ -25,3 +25,17 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# AI tooling and audit files
+AGENTS.md
+.agents/
+.opencode/
+opencode.json
+skills-lock.json
+AGENTS.md
+graphify-out/
+docs/
+
+# local only
+.env*
+.vscode/
