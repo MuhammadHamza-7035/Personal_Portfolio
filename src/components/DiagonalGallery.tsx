@@ -186,7 +186,7 @@ export default function DiagonalGallery({
             <p className="font-mono text-xs uppercase tracking-widest text-[#ff1f3d]">
               {String(active + 1).padStart(2, "0")} / {String(n).padStart(2, "0")}
             </p>
-            <h3 className="mt-2 text-lg font-semibold text-white">{current.title}</h3>
+            <h4 className="mt-2 text-lg font-semibold text-white">{current.title}</h4>
             {current.caption && (
               <p className="mt-1.5 text-sm leading-relaxed text-white/55">{current.caption}</p>
             )}

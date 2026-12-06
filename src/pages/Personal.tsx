@@ -109,24 +109,19 @@ export default function Personal() {
                     </Reveal>
 
                     <Reveal
-                      as="ul"
-                      stagger
-                      role="list"
-                      aria-labelledby={favoritesId}
                       className="grid flex-1 auto-rows-fr grid-cols-[repeat(auto-fit,minmax(min(100%,14rem),1fr))] gap-4 sm:gap-5"
                     >
-                        <Reveal className="flex-1">
-                          <DepthCarousel
-                            label="Favorites"
-                            items={items.map((item) => ({
-                              title: item.title,
-                              note: item.note,
-                              genre: item.genre,
-                              image: item.image,
-                            }))}
-                          />
-                        </Reveal>
-
+                      <Reveal className="flex-1">
+                        <DepthCarousel
+                          label="Favorites"
+                          items={items.map((item) => ({
+                            title: item.title,
+                            note: item.note,
+                            genre: item.genre,
+                            image: item.image,
+                          }))}
+                        />
+                      </Reveal>
                     </Reveal>
                   </div>
 

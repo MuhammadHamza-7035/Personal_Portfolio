@@ -30,10 +30,9 @@ type CardProps = {
   cw: number;
   pos: MotionValue<number>;
   spacing: MotionValue<number>;
-  onSelect: (i: number) => void;
 };
 
-function GalleryCard({ item, i, m, cw, pos, spacing, onSelect }: CardProps) {
+function GalleryCard({ item, i, m, cw, pos, spacing }: CardProps) {
   const [failed, setFailed] = useState(false);
   const offset = useTransform(pos, (p) => wrap(i - p, m));
   const x = useTransform([offset, spacing], ([o, s]: number[]) => o * s);
@@ -52,7 +51,6 @@ function GalleryCard({ item, i, m, cw, pos, spacing, onSelect }: CardProps) {
     <motion.div
       role="group"
       aria-label={item.title}
-      onClick={() => onSelect(i)}
       className="absolute top-5 cursor-grab select-none active:cursor-grabbing"
       style={{
         left: "50%",
@@ -133,12 +131,6 @@ export default function CircularGallery({ items }: { items: GalleryProject[] }) 
   };
   const step = (d: number) => goTo(Math.round(pos.get()) + d);
 
-  const onSelect = (i: number) => {
-    if (drag.current.moved > 6) return;
-    const o = Math.round(wrap(i - pos.get(), m));
-    if (o !== 0) goTo(Math.round(pos.get()) + o);
-  };
-
   const onPointerDown = (e: React.PointerEvent) => {
     if (e.pointerType === "mouse" && e.button !== 0) return;
     controls.current?.stop();
@@ -196,11 +188,11 @@ export default function CircularGallery({ items }: { items: GalleryProject[] }) 
         onPointerMove={onPointerMove}
         onPointerUp={onPointerUp}
         onPointerCancel={onPointerUp}
-        className="relative w-full overflow-hidden focus-visible:outline-none"
+        className="relative w-full overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#ff1f3d]"
         style={{ height: Math.round(cw * 1.25 + 90), touchAction: "pan-y" }}
       >
         {slides.map((item, i) => (
-          <GalleryCard key={i} item={item} i={i} m={m} cw={cw} pos={pos} spacing={spacing} onSelect={onSelect} />
+          <GalleryCard key={i} item={item} i={i} m={m} cw={cw} pos={pos} spacing={spacing} />
         ))}
       </div>
 

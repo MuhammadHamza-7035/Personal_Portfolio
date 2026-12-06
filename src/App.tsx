@@ -6,6 +6,7 @@ import {
   Route,
   Routes,
   useLocation,
+  useNavigationType,
 } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import { content, pageList, pages } from './data/content';
@@ -21,6 +22,7 @@ const Contact = lazy(() => import('./pages/Contact'));
 
 function Layout() {
   const location = useLocation();
+  const navigationType = useNavigationType();
   const { pageTransition } = useReducedMotionSafe();
 
   useEffect(() => {
@@ -28,8 +30,8 @@ function Layout() {
     const page = current ?? pages.professional;
     document.title = page.title;
     document.querySelector('meta[name="description"]')?.setAttribute('content', page.description);
-    window.scrollTo(0, 0);
-  }, [location.pathname]);
+    if (navigationType !== 'POP') window.scrollTo(0, 0);
+  }, [location.pathname, navigationType]);
 
   return (
     <div className="min-h-dvh">
@@ -79,6 +81,14 @@ function Layout() {
           </motion.div>
         </AnimatePresence>
       </main>
+
+      <footer className="relative z-10 container-page">
+        <div className="border-t py-8">
+          <p className="font-mono text-label text-muted">
+            &copy; {new Date().getFullYear()} {content.name}. {content.ui.footerNote}
+          </p>
+        </div>
+      </footer>
     </div>
   );
 }

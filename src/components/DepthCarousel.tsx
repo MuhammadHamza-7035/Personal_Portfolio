@@ -177,23 +177,27 @@ export default function DepthCarousel({
       </div>
 
       {/* pagination dots */}
-      <div className="mt-6 flex items-center justify-center gap-2" role="tablist" aria-label={`${label} pagination`}>
+      <div className="mt-6 flex items-center justify-center gap-2" role="group" aria-label={`${label} pagination`}>
         {items.map((item, i) => {
           const on = i === active;
           return (
-            <motion.button
+            <button
               key={item.title + i}
               type="button"
-              role="tab"
-              aria-selected={on}
               aria-label={`Go to ${item.title}`}
+              aria-pressed={on}
               onClick={() => goTo(i)}
-              layout
-              transition={reduce ? { duration: 0.1 } : SPRING}
-              className={`h-2 rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff1f3d] ${
-                on ? "w-6 bg-white" : "w-2 bg-white/30 [@media(hover:hover)]:hover:bg-white/60"
-              }`}
-            />
+              className="group grid h-11 w-11 shrink-0 place-items-center rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff1f3d]"
+            >
+              <motion.span
+                aria-hidden="true"
+                layout
+                transition={reduce ? { duration: 0.1 } : SPRING}
+                className={`block h-2 rounded-full ${
+                  on ? "w-6 bg-white" : "w-2 bg-white/30 [@media(hover:hover)]:group-hover:bg-white/60"
+                }`}
+              />
+            </button>
           );
         })}
       </div>
