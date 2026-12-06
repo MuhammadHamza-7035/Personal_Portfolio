@@ -7,7 +7,7 @@ import type { PlanItem } from '../data/content';
 import { cn } from '../lib/utils';
 
 /** Lists longer than this scroll inside the card. */
-export const PLAN_MAX_ROWS = 6;
+const PLAN_MAX_ROWS = 6;
 
 const FADE_MASK =
   'linear-gradient(to bottom, black calc(100% - 3.5rem), transparent)';

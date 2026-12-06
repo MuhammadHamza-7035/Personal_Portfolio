@@ -11,9 +11,6 @@ export const EASE_OUT: Bezier = [0.23, 1, 0.32, 1];
 /** Elements that move while already on screen (layout, indicators). */
 export const EASE_IN_OUT: Bezier = [0.77, 0, 0.175, 1];
 
-export const EASE_OUT_CSS = 'cubic-bezier(0.23, 1, 0.32, 1)';
-export const EASE_IN_OUT_CSS = 'cubic-bezier(0.77, 0, 0.175, 1)';
-
 /* ------------------------------------------------------------------
    Durations (seconds)
 ------------------------------------------------------------------- */
@@ -33,7 +30,6 @@ export const DISTANCE = {
   reveal: 12,
   page: 8,
   pageExit: 4,
-  blur: 8,
 } as const;
 
 export const STAGGER = {
@@ -41,7 +37,7 @@ export const STAGGER = {
   delay: 0.04,
 } as const;
 
-export const PRESS_SCALE = 0.97;
+const PRESS_SCALE = 0.97;
 /** Entrances never start from scale(0). */
 export const ENTER_SCALE = 0.95;
 
@@ -53,7 +49,7 @@ export const enterTransition: Transition = {
   ease: EASE_OUT,
 };
 
-export const microTransition: Transition = {
+const microTransition: Transition = {
   duration: DURATION.micro,
   ease: EASE_OUT,
 };
@@ -81,8 +77,6 @@ export interface MotionPreset {
   reduced: boolean;
   /** hidden -> visible. Opacity + small y. */
   fadeUp: Variants;
-  /** hidden -> visible. Opacity + small y + light blur. Use sparingly. */
-  fadeUpBlur: Variants;
   /** hidden -> visible. Opacity + scale from 0.95. */
   scaleIn: Variants;
   /** hidden -> visible. Opacity only. */
@@ -93,10 +87,6 @@ export interface MotionPreset {
   pageTransition: Variants;
   /** Spread onto a motion element: scale(0.97) on press. */
   pressable: MotionProps;
-  /** Spread onto a motion element: reveal once when scrolled into view. */
-  reveal: MotionProps;
-  /** Spread onto a container; children use `variants={fadeUp}`. */
-  revealGroup: MotionProps;
   layoutTransition: Transition;
 }
 
@@ -116,22 +106,6 @@ function buildPreset(reduced: boolean): MotionPreset {
     : {
         hidden: { opacity: 0, y: DISTANCE.reveal },
         visible: { opacity: 1, y: 0, transition: enterTransition },
-      };
-
-  const fadeUpBlur: Variants = reduced
-    ? fade
-    : {
-        hidden: {
-          opacity: 0,
-          y: DISTANCE.blur,
-          filter: 'blur(6px)',
-        },
-        visible: {
-          opacity: 1,
-          y: 0,
-          filter: 'blur(0px)',
-          transition: enterTransition,
-        },
       };
 
   const scaleIn: Variants = reduced
@@ -181,31 +155,14 @@ function buildPreset(reduced: boolean): MotionPreset {
         transition: microTransition,
       };
 
-  const reveal: MotionProps = {
-    variants: fadeUp,
-    initial: 'hidden',
-    whileInView: 'visible',
-    viewport: revealViewport,
-  };
-
-  const revealGroup: MotionProps = {
-    variants: stagger,
-    initial: 'hidden',
-    whileInView: 'visible',
-    viewport: revealViewport,
-  };
-
   return {
     reduced,
     fadeUp,
-    fadeUpBlur,
     scaleIn,
     fade,
     stagger,
     pageTransition,
     pressable,
-    reveal,
-    revealGroup,
     layoutTransition: reduced ? { duration: 0 } : layoutTransition,
   };
 }
@@ -214,8 +171,6 @@ const FULL_MOTION: MotionPreset = buildPreset(false);
 const REDUCED_MOTION: MotionPreset = buildPreset(true);
 
 /* Static, full-motion exports for non-hook usage. */
-export const fadeUp: Variants = FULL_MOTION.fadeUp;
-export const stagger: Variants = FULL_MOTION.stagger;
 export const pageTransition: Variants = FULL_MOTION.pageTransition;
 export const pressable: MotionProps = FULL_MOTION.pressable;
 

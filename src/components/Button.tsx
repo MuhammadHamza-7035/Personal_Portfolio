@@ -13,8 +13,6 @@ interface ButtonOwnProps {
   size?: ButtonSize;
   /** Shows a spinner, keeps the width, and blocks interaction. */
   loading?: boolean;
-  /** Optional leading icon. */
-  icon?: ReactNode;
   className?: string;
   children: ReactNode;
 }
@@ -79,7 +77,6 @@ export default function Button(props: ButtonProps) {
     variant = 'primary',
     size = 'md',
     loading = false,
-    icon,
     className,
     children,
     ...rest
@@ -103,11 +100,6 @@ export default function Button(props: ButtonProps) {
           loading && 'opacity-0',
         )}
       >
-        {icon ? (
-          <span aria-hidden="true" className="inline-flex">
-            {icon}
-          </span>
-        ) : null}
         {children}
       </span>
       {loading ? (

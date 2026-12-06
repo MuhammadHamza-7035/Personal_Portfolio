@@ -65,27 +65,6 @@ export interface PersonalItem {
   note: string;
   /** Image path under /public, e.g. /media/games/game-1.jpg */
   image: string;
-  /** Optional alt text. Falls back to the title when omitted. */
-  imageAlt?: string;
-}
-
-export type CurrentlyKind = 'playing' | 'watching' | 'reading';
-
-export interface CurrentlyItem {
-  id: string;
-  kind: CurrentlyKind;
-  title: string;
-  /** Short progress label, e.g. "Chapter 12", "S2 E5", "Level 34". */
-  progressLabel: string;
-  /** 0 to 100. Drives the progress bar. */
-  progress: number;
-}
-
-export interface PersonalStat {
-  id: string;
-  label: string;
-  /** Digits are counted up, e.g. "24" or "5+". Text such as "[00]" is kept as written. */
-  value: string;
 }
 
 /** A row in a "Plan to Play" / "Plan to Watch" list. */
@@ -119,7 +98,6 @@ export interface PhotoItem {
   caption: string;
   /** Path under /public, e.g. /photography/photo-1.webp */
   src: string;
-  alt: string;
 }
 
 export type LanguageLevel = 'native' | 'fluent' | 'learning';
@@ -171,8 +149,6 @@ export interface PersonalContent {
   planToWatchAnimation: PlanItem[];
   planToWatchMoviesTv: PlanItem[];
   others: OthersContent;
-  currently: CurrentlyItem[];
-  stats: PersonalStat[];
   quote: Quote;
 }
 
@@ -264,7 +240,6 @@ export interface PageMeta {
   navLabel: string;
   title: string;
   description: string;
-  heading: string;
 }
 
 export type SectionKey =
@@ -283,8 +258,6 @@ export interface UiStrings {
   nextProject: string;
   goToItem: string;
   code: string;
-  github: string;
-  liveSite: string;
   viewCredential: string;
   footerNote: string;
 }
@@ -321,7 +294,7 @@ export interface SiteContent {
 }
 
 /* ------------------------------------------------------------------
-   Pages (routes, nav labels, document titles, page headings)
+   Pages (routes, nav labels, and document titles)
 ------------------------------------------------------------------- */
 export const pages: Record<PageKey, PageMeta> = {
   professional: {
@@ -329,21 +302,18 @@ export const pages: Record<PageKey, PageMeta> = {
     navLabel: 'Professional',
     title: 'Muhammad Hamza — AI/ML Engineer',
     description: 'Muhammad Hamza is an AI/ML engineer building scalable, efficient digital solutions through machine learning, software development, and creative problem-solving.',
-    heading: 'Muhammad Hamza',
   },
   personal: {
     path: '/personal',
     navLabel: 'Personal',
     title: 'Personal — Muhammad Hamza',
     description: 'Explore Muhammad Hamza’s interests beyond engineering, from games and animation to films, photography, languages, and books that shape his creative perspective.',
-    heading: 'Personal',
   },
   contact: {
     path: '/contact',
     navLabel: 'Contact',
     title: 'Contact — Muhammad Hamza',
     description: 'Contact Muhammad Hamza, an AI/ML engineer and computer science student, to discuss machine learning, software development, collaborations, or new opportunities.',
-    heading: 'Contact',
   },
 };
 
@@ -602,15 +572,15 @@ export const content: SiteContent = {
       },
       // Add your images to public/photography/ using these file names, or edit the paths.
       photography: [
-        { id: 'photo-1', title: 'Kashmir Point', caption: '', src: '/photography/photo-1.webp', alt: '' },
-        { id: 'photo-2', title: 'Forest and Hills', caption: '', src: '/photography/photo-2.webp', alt: '' },
-        { id: 'photo-3', title: 'Pipeline Track', caption: '', src: '/photography/photo-3.webp', alt: '' },
-        { id: 'photo-4', title: 'Beautiful Hills', caption: '', src: '/photography/photo-4.webp', alt: '' },
-        { id: 'photo-5', title: 'Murre Road', caption: '', src: '/photography/photo-5.webp', alt: '' },
-        { id: 'photo-6', title: 'Clouds', caption: '', src: '/photography/photo-6.webp', alt: '' },
-        { id: 'photo-7', title: 'Church in Fog', caption: '', src: '/photography/photo-7.webp', alt: '' },
-        { id: 'photo-8', title: 'Small Waterfall', caption: '', src: '/photography/photo-8.webp', alt: '' },
-        { id: 'photo-9', title: 'View from a Restaurant', caption: '', src: '/photography/photo-9.webp', alt: '' },
+        { id: 'photo-1', title: 'Kashmir Point', caption: '', src: '/photography/photo-1.webp' },
+        { id: 'photo-2', title: 'Forest and Hills', caption: '', src: '/photography/photo-2.webp' },
+        { id: 'photo-3', title: 'Pipeline Track', caption: '', src: '/photography/photo-3.webp' },
+        { id: 'photo-4', title: 'Beautiful Hills', caption: '', src: '/photography/photo-4.webp' },
+        { id: 'photo-5', title: 'Murre Road', caption: '', src: '/photography/photo-5.webp' },
+        { id: 'photo-6', title: 'Clouds', caption: '', src: '/photography/photo-6.webp' },
+        { id: 'photo-7', title: 'Church in Fog', caption: '', src: '/photography/photo-7.webp' },
+        { id: 'photo-8', title: 'Small Waterfall', caption: '', src: '/photography/photo-8.webp' },
+        { id: 'photo-9', title: 'View from a Restaurant', caption: '', src: '/photography/photo-9.webp' },
       ],
       // proficiency is a placeholder number from 0 to 100.
       languages: [
@@ -628,16 +598,6 @@ export const content: SiteContent = {
       ],
       
     },
-    currently: [
-      { id: 'now-1', kind: 'playing', title: '[Game Title]', progressLabel: '[Level 00]', progress: 40 },
-      { id: 'now-2', kind: 'watching', title: '[Show or Anime Title]', progressLabel: '[S0 E0]', progress: 60 },
-      { id: 'now-3', kind: 'reading', title: '[Book Title]', progressLabel: '[Chapter 00]', progress: 25 },
-    ],
-    stats: [
-      { id: 'stat-1', label: 'Games played', value: '[00]' },
-      { id: 'stat-2', label: 'Anime watched', value: '[00]' },
-      { id: 'stat-3', label: 'Books read', value: '[00]' },
-    ],
     quote: {
       text: 'A fool who knows he is a fool is wiser than a fool who thinks himself wise.',
       author: 'Some Author',
@@ -757,8 +717,6 @@ export const content: SiteContent = {
     nextProject: 'Next project',
     goToItem: 'Go to {item}',
     code: 'Code',
-    github: 'GitHub',
-    liveSite: 'Live',
     viewCredential: 'View credential',
     footerNote: 'All rights reserved.',
   },
