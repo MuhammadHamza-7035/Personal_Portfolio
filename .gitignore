@@ -12,6 +12,9 @@ dist
 dist-ssr
 *.local
 
+# Original (unoptimized) image sources, kept outside public/
+/originals/
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json

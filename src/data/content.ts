@@ -117,7 +117,7 @@ export interface PhotoItem {
   id: string;
   title: string;
   caption: string;
-  /** Path under /public, e.g. /photography/photo-1.jpg */
+  /** Path under /public, e.g. /photography/photo-1.webp */
   src: string;
   alt: string;
 }
@@ -508,9 +508,9 @@ export const content: SiteContent = {
     ],
     moviesTv: [
       { id: 'mtv-1', title: 'The Mentalist', genre: 'Crime Drama', note: 'Great Mystery Crime Drama', image: '/media/movies-tv/M1.jpg' },
-      { id: 'mtv-2', title: 'Lord of the Rings Trilogy', genre: 'Fantasy', note: 'Epic Adventure', image: '/media/movies-tv/M2.jpg' },
-      { id: 'mtv-3', title: 'Dark', genre: 'Crime Thriller', note: 'Intense and Thought-Provoking', image: '/media/movies-tv/M3.jpg' },
-      { id: 'mtv-4', title: 'Harry Potter', genre: 'Fantasy', note: 'Magical and Entertaining', image: '/media/movies-tv/M4.jpg' },
+      { id: 'mtv-2', title: 'Lord of the Rings Trilogy', genre: 'Fantasy', note: 'Epic Adventure', image: '/media/movies-tv/M2.webp' },
+      { id: 'mtv-3', title: 'Dark', genre: 'Crime Thriller', note: 'Intense and Thought-Provoking', image: '/media/movies-tv/M3.webp' },
+      { id: 'mtv-4', title: 'Harry Potter', genre: 'Fantasy', note: 'Magical and Entertaining', image: '/media/movies-tv/M4.webp' },
     ],
     planToPlay: [
       { id: 'plan-play-1', title: 'Outer Wilds', note: 'Complex Story'},
@@ -557,15 +557,15 @@ export const content: SiteContent = {
       },
       // Add your images to public/photography/ using these file names, or edit the paths.
       photography: [
-        { id: 'photo-1', title: 'Kashmir Point', caption: '', src: '/photography/photo-1.jpeg', alt: '' },
-        { id: 'photo-2', title: 'Forest and Hills', caption: '', src: '/photography/photo-2.jpeg', alt: '' },
-        { id: 'photo-3', title: 'Pipeline Track', caption: '', src: '/photography/photo-3.jpeg', alt: '' },
-        { id: 'photo-4', title: 'Beautiful Hills', caption: '', src: '/photography/photo-4.jpeg', alt: '' },
-        { id: 'photo-5', title: 'Murre Road', caption: '', src: '/photography/photo-5.jpeg', alt: '' },
-        { id: 'photo-6', title: 'Clouds', caption: '', src: '/photography/photo-6.jpeg', alt: '' },
-        { id: 'photo-7', title: 'Church in Fog', caption: '', src: '/photography/photo-7.jpeg', alt: '' },
-        { id: 'photo-8', title: 'Small Waterfall', caption: '', src: '/photography/photo-8.jpg', alt: '' },
-        { id: 'photo-9', title: 'View from a Restaurant', caption: '', src: '/photography/photo-9.jpg', alt: '' },
+        { id: 'photo-1', title: 'Kashmir Point', caption: '', src: '/photography/photo-1.webp', alt: '' },
+        { id: 'photo-2', title: 'Forest and Hills', caption: '', src: '/photography/photo-2.webp', alt: '' },
+        { id: 'photo-3', title: 'Pipeline Track', caption: '', src: '/photography/photo-3.webp', alt: '' },
+        { id: 'photo-4', title: 'Beautiful Hills', caption: '', src: '/photography/photo-4.webp', alt: '' },
+        { id: 'photo-5', title: 'Murre Road', caption: '', src: '/photography/photo-5.webp', alt: '' },
+        { id: 'photo-6', title: 'Clouds', caption: '', src: '/photography/photo-6.webp', alt: '' },
+        { id: 'photo-7', title: 'Church in Fog', caption: '', src: '/photography/photo-7.webp', alt: '' },
+        { id: 'photo-8', title: 'Small Waterfall', caption: '', src: '/photography/photo-8.webp', alt: '' },
+        { id: 'photo-9', title: 'View from a Restaurant', caption: '', src: '/photography/photo-9.webp', alt: '' },
       ],
       // proficiency is a placeholder number from 0 to 100.
       languages: [
