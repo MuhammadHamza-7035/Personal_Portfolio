@@ -30,7 +30,7 @@ async function copyText(text: string): Promise<boolean> {
     try {
       copied = document.execCommand('copy');
     } catch {
-      copied = false;
+      // execCommand throws in some browsers; treat it as a failed copy.
     }
     document.body.removeChild(area);
     return copied;
