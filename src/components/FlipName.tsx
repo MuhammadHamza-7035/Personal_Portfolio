@@ -78,7 +78,7 @@ export default function FlipName({ front, back, className = "" }: Props) {
 
             {/* Back face: the role, in red */}
             <motion.span
-              className="col-start-1 row-start-1 origin-center text-[#ff1f3d]"
+              className="col-start-1 row-start-1 origin-center text-accent"
               style={{ textShadow: "0 0 32px rgba(255,31,61,0.45)" }}
               initial={false}
               animate={

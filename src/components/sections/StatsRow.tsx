@@ -95,9 +95,9 @@ interface StatItem {
 }
 
 const stats: StatItem[] = [
-  { id: 'age', label: 'AGE', value: content.age },
-  { id: 'years-exp', label: 'YEARS EXP', value: content.yearsExp },
-  { id: 'projects-done', label: 'PROJECTS DONE', value: content.projectsDone },
+  { id: 'age', label: content.statLabels.age, value: content.age },
+  { id: 'years-exp', label: content.statLabels.yearsExp, value: content.yearsExp },
+  { id: 'projects-done', label: content.statLabels.projectsDone, value: content.projectsDone },
 ];
 
 export default function StatsRow() {
@@ -119,8 +119,7 @@ export default function StatsRow() {
                   {stat.label}
                 </p>
                 <p
-                  className="font-mono font-medium leading-none tracking-tight text-accent tabular-nums"
-                  style={{ fontSize: 'clamp(2.25rem, 1.6rem + 2.6vw, 4rem)' }}
+                  className="font-mono text-headline font-medium leading-none tracking-tight text-accent tabular-nums"
                 >
                   <CountUp value={stat.value} reduced={reduced} />
                 </p>

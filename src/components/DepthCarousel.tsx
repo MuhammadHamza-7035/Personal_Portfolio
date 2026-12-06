@@ -1,5 +1,6 @@
 import { useRef, useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
+import { content } from "../data/content";
 
 export type DepthItem = {
   title: string;
@@ -51,7 +52,7 @@ function Card({
         willChange: "transform",
       }}
     >
-      <div className="relative h-full w-full overflow-hidden rounded-[1.25rem] border border-white/10 bg-[#141416] shadow-[0_24px_60px_-20px_rgba(0,0,0,0.9)]">
+      <div className="relative h-full w-full overflow-hidden rounded-card border border-white/10 bg-surface shadow-[0_24px_60px_-20px_rgba(0,0,0,0.9)]">
         {item.image && !failed ? (
           <img
             src={item.image}
@@ -65,7 +66,7 @@ function Card({
             className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 ease-[cubic-bezier(0.23,1,0.32,1)] [@media(hover:hover)]:group-hover:scale-[1.05]"
           />
         ) : (
-          <div className="absolute inset-0 grid place-items-center bg-[radial-gradient(circle_at_30%_20%,rgba(255,31,61,0.25),transparent_60%),#141416]">
+          <div className="absolute inset-0 grid place-items-center image-fallback">
             <span className="text-7xl font-bold text-white/20">
               {item.title.charAt(0)}
             </span>
@@ -160,7 +161,7 @@ export default function DepthCarousel({
         onPointerMove={onPointerMove}
         onPointerUp={onPointerUp}
         onPointerCancel={onPointerUp}
-        className="relative w-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff1f3d]/70 rounded-2xl"
+        className="relative w-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/70"
         style={{ touchAction: "pan-y" }}
       >
         {/* spacer sets the height from the card's aspect ratio */}
@@ -184,10 +185,10 @@ export default function DepthCarousel({
             <button
               key={item.title + i}
               type="button"
-              aria-label={`Go to ${item.title}`}
+              aria-label={content.ui.goToItem.replace('{item}', item.title)}
               aria-pressed={on}
               onClick={() => goTo(i)}
-              className="group grid h-11 w-11 shrink-0 place-items-center rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff1f3d]"
+              className="group grid h-11 w-11 shrink-0 place-items-center rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
             >
               <motion.span
                 aria-hidden="true"

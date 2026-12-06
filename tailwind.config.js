@@ -19,10 +19,8 @@ export default {
     },
     borderRadius: {
       none: '0',
-      sm: 'var(--radius-sm)',
-      md: 'var(--radius-md)',
-      lg: 'var(--radius-lg)',
-      xl: 'var(--radius-xl)',
+      control: 'var(--radius-control)',
+      card: 'var(--radius-card)',
       pill: '9999px',
       full: '9999px',
     },

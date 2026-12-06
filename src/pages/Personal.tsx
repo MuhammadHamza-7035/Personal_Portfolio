@@ -56,10 +56,9 @@ export default function Personal() {
         <Reveal className="flex items-center justify-center lg:justify-end">
           <p
             lang="ja"
-            className="font-bold leading-none tracking-tight text-[#ff1f3d]"
+            className="text-display text-accent"
             style={{
-              fontSize: 'clamp(3rem, 0.9rem + 6vw, 7rem)',
-              textShadow: '0 0 40px rgba(255,31,61,0.45)',
+              textShadow: '0 0 40px rgb(var(--accent) / 0.45)',
               fontFamily:
                 '"Noto Sans JP", "Hiragino Sans", "Yu Gothic", "Meiryo", system-ui, sans-serif',
             }}
@@ -113,7 +112,7 @@ export default function Personal() {
                     >
                       <Reveal className="flex-1">
                         <DepthCarousel
-                          label="Favorites"
+                          label={personal.columns.favorites}
                           items={items.map((item) => ({
                             title: item.title,
                             note: item.note,
@@ -163,7 +162,7 @@ export default function Personal() {
 
             <Reveal className="mt-8">
               <DiagonalGallery
-                label="Photography"
+                label={others.sections.photography.heading}
                 photos={others.photography.map((photo) => ({
                   title: photo.title,
                   caption: photo.caption,

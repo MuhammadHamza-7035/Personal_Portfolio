@@ -193,6 +193,13 @@ export interface ContactFormErrors {
 }
 
 export interface ContactFormCopy {
+  heading: string;
+  labels: {
+    name: string;
+    email: string;
+    message: string;
+    honeypot: string;
+  };
   placeholders: {
     name: string;
     email: string;
@@ -225,6 +232,15 @@ export interface ContactFormCopy {
 }
 
 export interface ContactContent {
+  labels: {
+    eyebrow: string;
+    heading: string;
+    available: string;
+    currentPosition: string;
+    directLines: string;
+    from: string;
+    languages: string;
+  };
   currentPosition: string;
   directLines: ContactLine[];
   from: string;
@@ -260,6 +276,13 @@ export type SectionKey =
 
 export interface UiStrings {
   skipToContent: string;
+  viewCv: string;
+  contact: string;
+  featuredProjects: string;
+  previousProject: string;
+  nextProject: string;
+  goToItem: string;
+  code: string;
   github: string;
   liveSite: string;
   viewCredential: string;
@@ -267,7 +290,16 @@ export interface UiStrings {
 }
 
 export interface SiteContent {
+  hero: {
+    flipRole: string[];
+  };
+  statLabels: {
+    age: string;
+    yearsExp: string;
+    projectsDone: string;
+  };
   name: string;
+  handle: string;
   role: string;
   /** One-line status on the profile card. Leave empty to hide it. */
   status: string;
@@ -325,7 +357,16 @@ export const pageList: PageMeta[] = [
    Content. Every value below is a placeholder: replace anything in [brackets].
 ------------------------------------------------------------------- */
 export const content: SiteContent = {
+  hero: {
+    flipRole: ['AI / ML', 'Engineer'],
+  },
+  statLabels: {
+    age: 'AGE',
+    yearsExp: 'YEARS EXP',
+    projectsDone: 'PROJECTS DONE',
+  },
   name: 'Muhammad Hamza',
+  handle: '@muhammadhamza-7035',
   role: 'AI/ML Engineer',
   status: 'Online',
   bio: "Hello I'm a passionate AI/ML engineer dedicated to building scalable and efficient digital solutions. I blend technical precision with creative problem-solving.",
@@ -604,6 +645,15 @@ export const content: SiteContent = {
   },
 
   contact: {
+    labels: {
+      eyebrow: 'INQUIRIES',
+      heading: 'LET’S WORK.',
+      available: 'Available for Hire',
+      currentPosition: 'CURRENT POSITION',
+      directLines: 'DIRECT LINES',
+      from: 'FROM',
+      languages: 'LANGUAGE',
+    },
     currentPosition: 'CS Student at UET Peshawar',
     directLines: [
       {
@@ -634,6 +684,13 @@ export const content: SiteContent = {
     unavailableLabel: 'Not currently available',
     availabilityNote: 'Open to AI/ML engineering roles and full-stack development projects.',
     form: {
+      heading: 'Get in Touch',
+      labels: {
+        name: 'NAME',
+        email: 'EMAIL ADDRESS',
+        message: 'CONTENT',
+        honeypot: 'Company',
+      },
       placeholders: {
         name: 'Your name',
         email: 'you@example.com',
@@ -693,6 +750,13 @@ export const content: SiteContent = {
 
   ui: {
     skipToContent: 'Skip to content',
+    viewCv: 'VIEW CV',
+    contact: 'Contact',
+    featuredProjects: 'Featured projects',
+    previousProject: 'Previous project',
+    nextProject: 'Next project',
+    goToItem: 'Go to {item}',
+    code: 'Code',
     github: 'GitHub',
     liveSite: 'Live',
     viewCredential: 'View credential',

@@ -43,7 +43,7 @@ export default function Certifications() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={`${content.ui.viewCredential}: ${cert.title}`}
-                  className="inline-flex min-h-11 w-fit items-center gap-1.5 rounded-sm text-sm font-medium text-text transition-[color,transform] duration-fast ease-out-strong motion-safe:active:scale-[0.97] [@media(hover:hover)]:hover:text-accent"
+                  className="inline-flex min-h-11 w-fit items-center gap-1.5 rounded-control text-sm font-medium text-text transition-[color,transform] duration-fast ease-out-strong motion-safe:active:scale-[0.97] [@media(hover:hover)]:hover:text-accent"
                 >
                   {content.ui.viewCredential}
                   <ArrowUpRight className="h-4 w-4" aria-hidden="true" />

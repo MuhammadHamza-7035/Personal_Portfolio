@@ -80,7 +80,7 @@ function DirectLineRow({ line, copied, onCopy }: DirectLineRowProps) {
           href={line.href}
           target={external ? '_blank' : undefined}
           rel={external ? 'noopener noreferrer' : undefined}
-          className="mt-1.5 block break-all rounded-sm text-base text-text transition-colors duration-fast ease-out-strong [@media(hover:hover)]:hover:text-accent"
+          className="mt-1.5 block break-all rounded-control text-base text-text transition-colors duration-fast ease-out-strong [@media(hover:hover)]:hover:text-accent"
         >
           {line.value}
         </a>
@@ -145,7 +145,7 @@ function DirectLines() {
 export default function Contact() {
   const { contact } = content;
   const statusLabel = contact.availableForHire
-    ? 'Available for Hire'
+    ? contact.labels.available
     : contact.unavailableLabel;
 
   return (
@@ -153,20 +153,19 @@ export default function Contact() {
       {/* Left column */}
       <Reveal stagger className="flex flex-col gap-6">
         <Reveal as="p" className="eyebrow">
-          INQUIRIES
+          {contact.labels.eyebrow}
         </Reveal>
 
         <Reveal
           as="h1"
-          className="text-display font-bold uppercase text-white"
-          style={{ fontSize: 'clamp(3rem, 1.2rem + 7vw, 7rem)' }}
+          className="text-display uppercase text-white"
         >
-          LET&rsquo;S WORK.
+          {contact.labels.heading}
         </Reveal>
 
         <div className="mt-2 flex flex-col gap-4">
           <Reveal>
-            <InfoCard label="CURRENT POSITION">
+            <InfoCard label={contact.labels.currentPosition}>
               <p className="text-lg font-medium tracking-tight text-text">
                 {contact.currentPosition}
               </p>
@@ -174,20 +173,20 @@ export default function Contact() {
           </Reveal>
 
           <Reveal>
-            <InfoCard label="DIRECT LINES">
+            <InfoCard label={contact.labels.directLines}>
               <DirectLines />
             </InfoCard>
           </Reveal>
 
           <div className="grid gap-4 sm:grid-cols-2">
             <Reveal className="h-full">
-              <InfoCard label="FROM" className="h-full">
+              <InfoCard label={contact.labels.from} className="h-full">
                 <p className="text-base text-text">{contact.from}</p>
               </InfoCard>
             </Reveal>
 
             <Reveal className="h-full">
-              <InfoCard label="LANGUAGE" className="h-full">
+              <InfoCard label={contact.labels.languages} className="h-full">
                 <ul role="list" className="flex flex-wrap gap-2">
                   {contact.languages.map((language) => (
                     <li key={language}>

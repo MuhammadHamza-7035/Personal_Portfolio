@@ -23,10 +23,8 @@
   --border-alpha: 0.09;
   --glass-alpha: 0.55;
 
-  --radius-sm: 0.5rem;
-  --radius-md: 0.75rem;
-  --radius-lg: 1.25rem;
-  --radius-xl: 1.75rem;
+  --radius-control: 0.75rem;
+  --radius-card: 1.25rem;
 
   --page-max: 1200px;
   --gutter: clamp(1.25rem, 0.8rem + 2vw, 2.5rem);
@@ -121,7 +119,7 @@
     -webkit-backdrop-filter: blur(16px) saturate(140%);
     backdrop-filter: blur(16px) saturate(140%);
     border: 1px solid rgb(var(--border) / var(--border-alpha));
-    border-radius: var(--radius-lg);
+    border-radius: var(--radius-card);
     box-shadow:
       inset 0 1px 0 0 rgb(255 255 255 / 0.06),
       0 24px 48px -24px rgb(0 0 0 / 0.6);
@@ -131,6 +129,12 @@
     .glass {
       background-color: rgb(var(--surface) / 0.92);
     }
+  }
+
+  .image-fallback {
+    background:
+      radial-gradient(circle at 30% 20%, rgb(var(--accent) / 0.25), transparent 60%),
+      rgb(var(--surface));
   }
 
   /* Small uppercase mono label, accent coloured. */

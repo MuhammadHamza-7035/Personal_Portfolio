@@ -10,6 +10,7 @@ import {
   useTransform,
 } from "motion/react";
 import { ArrowUpRight, ChevronLeft, ChevronRight } from "lucide-react";
+import { content } from "../data/content";
 
 export type GalleryProject = {
   title: string;
@@ -66,7 +67,7 @@ function GalleryCard({ item, i, m, cw, pos, spacing }: CardProps) {
         willChange: "transform",
       }}
     >
-      <div className="relative aspect-[4/5] overflow-hidden rounded-[var(--radius-card,1.25rem)] border border-white/10 bg-[#141416] shadow-[0_24px_60px_-20px_rgba(0,0,0,0.9)]">
+      <div className="relative aspect-[4/5] overflow-hidden rounded-card border border-white/10 bg-surface shadow-[0_24px_60px_-20px_rgba(0,0,0,0.9)]">
         {item.image && !failed ? (
           <img
             src={item.image}
@@ -80,7 +81,7 @@ function GalleryCard({ item, i, m, cw, pos, spacing }: CardProps) {
             className="absolute inset-0 h-full w-full object-cover"
           />
         ) : (
-          <div className="absolute inset-0 grid place-items-center bg-[radial-gradient(circle_at_30%_20%,rgba(255,31,61,0.25),transparent_60%),#141416]">
+          <div className="absolute inset-0 grid place-items-center image-fallback">
             <span className="text-7xl font-bold text-white/20">{item.title.charAt(0)}</span>
           </div>
         )}
@@ -173,7 +174,7 @@ export default function CircularGallery({ items }: { items: GalleryProject[] }) 
 
   const current = items[active];
   const btn =
-    "grid h-11 w-11 place-items-center rounded-full border border-white/10 bg-white/5 text-white backdrop-blur transition-[transform,background-color,border-color] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] active:scale-[0.94] [@media(hover:hover)]:hover:border-[#ff1f3d]/60 [@media(hover:hover)]:hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff1f3d]";
+    "grid h-11 w-11 place-items-center rounded-full border border-white/10 bg-white/5 text-white backdrop-blur transition-[transform,background-color,border-color] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] active:scale-[0.94] [@media(hover:hover)]:hover:border-accent/60 [@media(hover:hover)]:hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent";
 
   return (
     <div>
@@ -181,14 +182,14 @@ export default function CircularGallery({ items }: { items: GalleryProject[] }) 
         ref={stageRef}
         role="region"
         aria-roledescription="carousel"
-        aria-label="Featured projects"
+        aria-label={content.ui.featuredProjects}
         tabIndex={0}
         onKeyDown={onKeyDown}
         onPointerDown={onPointerDown}
         onPointerMove={onPointerMove}
         onPointerUp={onPointerUp}
         onPointerCancel={onPointerUp}
-        className="relative w-full overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#ff1f3d]"
+        className="relative w-full overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent"
         style={{ height: Math.round(cw * 1.25 + 90), touchAction: "pan-y" }}
       >
         {slides.map((item, i) => (
@@ -197,7 +198,7 @@ export default function CircularGallery({ items }: { items: GalleryProject[] }) 
       </div>
 
       <div className="mx-auto mt-4 flex max-w-2xl items-start gap-4">
-        <button type="button" aria-label="Previous project" onClick={() => step(-1)} className={btn}>
+        <button type="button" aria-label={content.ui.previousProject} onClick={() => step(-1)} className={btn}>
           <ChevronLeft size={20} />
         </button>
 
@@ -210,7 +211,7 @@ export default function CircularGallery({ items }: { items: GalleryProject[] }) 
               exit={{ opacity: 0, y: reduce ? 0 : -8 }}
               transition={{ duration: 0.22, ease: [0.23, 1, 0.32, 1] }}
             >
-              <p className="font-mono text-xs uppercase tracking-widest text-[#ff1f3d]">
+              <p className="font-mono text-xs uppercase tracking-widest text-accent">
                 {String(active + 1).padStart(2, "0")} / {String(n).padStart(2, "0")}
               </p>
               <h3 className="mt-1 text-xl font-semibold text-white">{current.title}</h3>
@@ -224,8 +225,8 @@ export default function CircularGallery({ items }: { items: GalleryProject[] }) 
               </div>
               <div className="mt-4 flex justify-center gap-3">
                 {current.repoUrl && !current.repoUrl.includes("[") && (
-                  <a href={current.repoUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 rounded-full border border-white/10 px-4 py-2 text-sm text-white transition-colors duration-200 [@media(hover:hover)]:hover:border-[#ff1f3d]/60 [@media(hover:hover)]:hover:text-[#ff1f3d]">
-                    Code <ArrowUpRight size={14} />
+                  <a href={current.repoUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 rounded-control border border-white/10 px-4 py-2 text-sm text-white transition-colors duration-200 [@media(hover:hover)]:hover:border-accent/60 [@media(hover:hover)]:hover:text-accent">
+                    {content.ui.code} <ArrowUpRight size={14} />
                   </a>
                 )}
               </div>
@@ -233,7 +234,7 @@ export default function CircularGallery({ items }: { items: GalleryProject[] }) 
           </AnimatePresence>
         </div>
 
-        <button type="button" aria-label="Next project" onClick={() => step(1)} className={btn}>
+        <button type="button" aria-label={content.ui.nextProject} onClick={() => step(1)} className={btn}>
           <ChevronRight size={20} />
         </button>
       </div>

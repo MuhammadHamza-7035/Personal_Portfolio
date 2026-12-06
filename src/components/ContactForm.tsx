@@ -80,7 +80,7 @@ function validateAll(values: FormValues): FormErrors {
 const labelClasses = 'font-mono text-label uppercase text-muted';
 
 const controlClasses =
-  'w-full rounded-md border bg-white/5 px-4 py-3 text-base text-text placeholder:text-muted/80 ' +
+  'w-full rounded-control border bg-white/5 px-4 py-3 text-base text-text placeholder:text-muted/80 ' +
   'transition-[border-color,background-color] duration-fast ease-out-strong ' +
   'focus-visible:border-accent/60 focus-visible:bg-white/[0.07] ' +
   '[@media(hover:hover)]:hover:border-white/20 disabled:opacity-60';
@@ -293,7 +293,6 @@ export default function ContactForm() {
 
             <h2
               className="text-headline text-white"
-              style={{ fontSize: 'clamp(1.75rem, 1.3rem + 1.4vw, 2.5rem)' }}
             >
               {form.success.title}
             </h2>
@@ -307,9 +306,8 @@ export default function ContactForm() {
             <h2
               id={headingId}
               className="text-headline text-white"
-              style={{ fontSize: 'clamp(1.75rem, 1.3rem + 1.4vw, 2.5rem)' }}
             >
-              Get in Touch
+              {form.heading}
             </h2>
             <p className="mt-3 max-w-md text-base text-muted">{formIntro}</p>
 
@@ -330,7 +328,7 @@ export default function ContactForm() {
                 aria-hidden="true"
                 className="pointer-events-none absolute h-px w-px overflow-hidden opacity-0"
               >
-                <label htmlFor={honeypotId}>Company</label>
+                <label htmlFor={honeypotId}>{form.labels.honeypot}</label>
                 <input
                   id={honeypotId}
                   name={HONEYPOT_FIELD}
@@ -350,7 +348,7 @@ export default function ContactForm() {
                   {/* NAME */}
                   <div className="flex flex-col gap-2">
                     <label htmlFor={nameId} className={labelClasses}>
-                      NAME
+                      {form.labels.name}
                     </label>
                     <input
                       ref={nameRef}
@@ -382,7 +380,7 @@ export default function ContactForm() {
                   {/* EMAIL ADDRESS */}
                   <div className="flex flex-col gap-2">
                     <label htmlFor={emailId} className={labelClasses}>
-                      EMAIL ADDRESS
+                      {form.labels.email}
                     </label>
                     <input
                       ref={emailRef}
@@ -416,7 +414,7 @@ export default function ContactForm() {
                 {/* CONTENT */}
                 <div className="flex flex-col gap-2">
                   <label htmlFor={messageId} className={labelClasses}>
-                    CONTENT
+                    {form.labels.message}
                   </label>
                   <textarea
                     ref={messageRef}
@@ -452,7 +450,7 @@ export default function ContactForm() {
                     ref={feedbackRef}
                     tabIndex={-1}
                     role="alert"
-                    className="rounded-md border border-accent/40 bg-accent/5 p-4 focus:outline-none"
+                    className="rounded-control border border-accent/40 bg-accent/5 p-4 focus:outline-none"
                   >
                     <p className="text-sm font-medium text-text">
                       {form.error.title}
@@ -466,7 +464,7 @@ export default function ContactForm() {
                     ref={feedbackRef}
                     tabIndex={-1}
                     role="status"
-                    className="rounded-md border border-white/10 bg-white/5 p-4 focus:outline-none"
+                    className="rounded-control border border-white/10 bg-white/5 p-4 focus:outline-none"
                   >
                     <p className="text-sm font-medium text-text">
                       {form.fallback.title}

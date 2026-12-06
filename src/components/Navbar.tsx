@@ -36,7 +36,7 @@ export default function Navbar() {
         <Link
           to={pages.professional.path}
           aria-label={content.name}
-          className="justify-self-start rounded-sm py-1 text-base font-semibold tracking-tight text-text"
+          className="justify-self-start rounded-control py-1 text-base font-semibold tracking-tight text-text"
         >
           <span aria-hidden="true" className="sm:hidden">
             MH
@@ -50,7 +50,7 @@ export default function Navbar() {
           aria-label="Primary"
           className="min-w-0 justify-self-end sm:justify-self-center"
         >
-          <ul className="glass flex items-center gap-1 rounded-pill p-1">
+          <ul className="glass flex items-center gap-1 rounded-card p-1">
             {pageList.map((page) => (
               <li key={page.path} className="flex-none">
                 <NavLink
@@ -58,7 +58,7 @@ export default function Navbar() {
                   end
                   className={({ isActive }) =>
                     cn(
-                      'relative flex min-h-10 items-center justify-center rounded-pill px-2.5 text-xs font-medium tracking-tight sm:px-4 sm:text-sm',
+                      'relative flex min-h-10 items-center justify-center rounded-control px-2.5 text-xs font-medium tracking-tight sm:px-4 sm:text-sm',
                       'transition-[color,transform] duration-fast ease-out-strong',
                       'motion-safe:active:scale-[0.97]',
                       isActive

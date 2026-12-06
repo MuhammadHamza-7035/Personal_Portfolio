@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect } from 'react';
+import { lazy, Suspense, useEffect, useMemo } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import {
   BrowserRouter,
@@ -24,6 +24,14 @@ function Layout() {
   const location = useLocation();
   const navigationType = useNavigationType();
   const { pageTransition } = useReducedMotionSafe();
+  const gridColors = useMemo(() => {
+    const styles = getComputedStyle(document.documentElement);
+    const channels = (name: string) => styles.getPropertyValue(name).trim();
+    return {
+      line: `rgb(${channels('--border')} / ${channels('--border-alpha')})`,
+      accent: `rgb(${channels('--accent')})`,
+    };
+  }, []);
 
   useEffect(() => {
     const current = pageList.find((page) => page.path === location.pathname);
@@ -37,7 +45,7 @@ function Layout() {
     <div className="min-h-dvh">
       <a
         href="#main"
-        className="sr-only focus-visible:not-sr-only focus-visible:fixed focus-visible:left-4 focus-visible:top-4 focus-visible:z-50 focus-visible:rounded-pill focus-visible:border focus-visible:bg-surface focus-visible:px-4 focus-visible:py-2 focus-visible:text-text"
+        className="sr-only focus-visible:not-sr-only focus-visible:fixed focus-visible:left-4 focus-visible:top-4 focus-visible:z-50 focus-visible:rounded-control focus-visible:border focus-visible:bg-surface focus-visible:px-4 focus-visible:py-2 focus-visible:text-text"
       >
         {content.ui.skipToContent}
       </a>
@@ -48,9 +56,9 @@ function Layout() {
           speed={0.25}
           intro={false}
           cellSize={80}
-          lineColor="#26262b"
-          hoverColor="#ff1f3d"
-          hoverFillColor="#ff1f3d"
+          lineColor={gridColors.line}
+          hoverColor={gridColors.accent}
+          hoverFillColor={gridColors.accent}
           fillOpacity={0.1}
           radius={2}
           trail={0.25}

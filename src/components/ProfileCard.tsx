@@ -10,7 +10,7 @@ type Props = {
   image?: string;
   status?: string;
   contactHref?: string;
-  contactLabel?: string;
+  contactLabel: string;
 };
 
 const SPRING = { stiffness: 180, damping: 22, mass: 0.6 };
@@ -22,7 +22,7 @@ export default function ProfileCard({
   image = "/profile.jpg",
   status,
   contactHref = "/contact",
-  contactLabel = "Contact",
+  contactLabel,
 }: Props) {
   const reduce = !!useReducedMotion();
   const [failed, setFailed] = useState(false);
@@ -66,10 +66,10 @@ export default function ProfileCard({
         onPointerMove={onMove}
         onPointerLeave={onLeave}
         style={{ rotateX, rotateY, transformStyle: "preserve-3d", willChange: "transform" }}
-        className="rounded-[2rem] border border-white/10 bg-white/[0.04] p-2.5 shadow-[0_30px_80px_-30px_rgba(0,0,0,0.9)] backdrop-blur-xl"
+        className="rounded-card border border-white/10 bg-white/[0.04] p-2.5 shadow-[0_30px_80px_-30px_rgba(0,0,0,0.9)] backdrop-blur-xl"
       >
         {/* photo */}
-        <div className="relative aspect-[4/5] overflow-hidden rounded-[1.5rem] border border-white/10 bg-[#141416]">
+        <div className="relative aspect-[4/5] overflow-hidden rounded-card border border-white/10 bg-surface">
           {image && !failed ? (
             <img
               src={image}
@@ -83,7 +83,7 @@ export default function ProfileCard({
               className="absolute inset-0 h-full w-full object-cover object-top"
             />
           ) : (
-            <div className="absolute inset-0 grid place-items-center bg-[radial-gradient(circle_at_30%_20%,rgba(255,31,61,0.25),transparent_60%),#141416]">
+            <div className="absolute inset-0 grid place-items-center image-fallback">
               <span className="text-8xl font-bold text-white/20">{name.charAt(0)}</span>
             </div>
           )}
@@ -111,7 +111,7 @@ export default function ProfileCard({
 
           <Link
             to={contactHref}
-            className="inline-flex shrink-0 items-center gap-2 rounded-xl border border-white/10 bg-white/[0.06] px-4 py-2.5 text-sm font-semibold text-white transition-[transform,background-color,border-color,box-shadow] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff1f3d] [@media(hover:hover)]:hover:border-[#ff1f3d]/60 [@media(hover:hover)]:hover:bg-white/10 [@media(hover:hover)]:hover:shadow-[0_0_24px_-6px_rgba(255,31,61,0.6)]"
+            className="inline-flex shrink-0 items-center gap-2 rounded-control border border-white/10 bg-white/[0.06] px-4 py-2.5 text-sm font-semibold text-white transition-[transform,background-color,border-color,box-shadow] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent [@media(hover:hover)]:hover:border-accent/60 [@media(hover:hover)]:hover:bg-white/10 [@media(hover:hover)]:hover:shadow-glow"
           >
             <Mail size={16} aria-hidden />
             {contactLabel}

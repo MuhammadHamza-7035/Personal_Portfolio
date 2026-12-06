@@ -38,11 +38,10 @@ export default function Hero() {
           as="h1"
           id="hero-heading"
           className="text-display text-white"
-          style={{ fontSize: 'clamp(2.75rem, 0.9rem + 5.6vw, 6.75rem)' }}
         >
           <FlipName
             front={content.name.split(" ")}
-            back={["AI / ML", "Engineer"]}
+            back={content.hero.flipRole}
           />
         </Reveal>
 
@@ -52,7 +51,7 @@ export default function Hero() {
 
         <Reveal className="flex flex-wrap items-center gap-x-6 gap-y-4 pt-2">
           <Button href={content.cvUrl} target="_blank" size="lg">
-            VIEW CV
+            {content.ui.viewCv}
           </Button>
 
           <ul role="list" className="flex items-center gap-3">
@@ -71,8 +70,9 @@ export default function Hero() {
         <ProfileCard
           name={content.name}
           role={content.role}
-          handle="@muhammadhamza-7035"
+          handle={content.handle}
           status={content.status}
+          contactLabel={content.ui.contact}
         />
     </section>
   );

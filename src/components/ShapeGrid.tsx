@@ -188,12 +188,19 @@ const fadeMask = (amount: number): string => {
 };
 
 const lightnessOf = (color: string): number => {
-  let hex = String(color).trim().replace(/^#/, "");
+  const value = String(color).trim();
+  const rgb = value.match(/^rgba?\(\s*(\d+(?:\.\d+)?)[,\s]+(\d+(?:\.\d+)?)[,\s]+(\d+(?:\.\d+)?)/i);
+  if (rgb) {
+    const channels = rgb.slice(1).map(Number);
+    return (Math.max(...channels) + Math.min(...channels)) / 510;
+  }
+
+  let hex = value.replace(/^#/, "");
   if (hex.length === 3 || hex.length === 4) hex = hex.replace(/./g, "$&$&");
   hex = hex.slice(0, 6);
   if (!/^[0-9a-f]{6}$/i.test(hex)) return 0.6;
-  const value = parseInt(hex, 16);
-  const channels = [value >> 16, (value >> 8) & 255, value & 255];
+  const hexValue = parseInt(hex, 16);
+  const channels = [hexValue >> 16, (hexValue >> 8) & 255, hexValue & 255];
   return (Math.max(...channels) + Math.min(...channels)) / 510;
 };
 

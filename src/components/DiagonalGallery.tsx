@@ -65,7 +65,7 @@ function Tile({
         willChange: "transform",
       }}
     >
-      <div className="relative h-full w-full overflow-hidden rounded-[1.25rem] border border-white/10 bg-[#141416] shadow-[0_24px_60px_-24px_rgba(0,0,0,0.9)] group-focus-visible:ring-2 group-focus-visible:ring-[#ff1f3d]">
+      <div className="relative h-full w-full overflow-hidden rounded-card border border-white/10 bg-surface shadow-[0_24px_60px_-24px_rgba(0,0,0,0.9)] group-focus-visible:ring-2 group-focus-visible:ring-accent">
         {photo.image && !failed ? (
           <img
             // Only the active and adjacent slides fetch their image. Hidden
@@ -81,7 +81,7 @@ function Tile({
             className="absolute inset-0 h-full w-full object-cover"
           />
         ) : (
-          <div className="absolute inset-0 grid place-items-center bg-[radial-gradient(circle_at_30%_20%,rgba(255,31,61,0.25),transparent_60%),#141416]">
+          <div className="absolute inset-0 grid place-items-center image-fallback">
             <span className="text-7xl font-bold text-white/20">{photo.title.charAt(0)}</span>
           </div>
         )}
@@ -98,10 +98,10 @@ function Tile({
 
 export default function DiagonalGallery({
   photos,
-  label = "Photography",
+  label,
 }: {
   photos: DiagonalPhoto[];
-  label?: string;
+  label: string;
 }) {
   const n = photos.length;
   const [active, setActive] = useState(0);
@@ -183,7 +183,7 @@ export default function DiagonalGallery({
             exit={{ opacity: 0, y: reduce ? 0 : -8 }}
             transition={{ duration: 0.25, ease: EASE }}
           >
-            <p className="font-mono text-xs uppercase tracking-widest text-[#ff1f3d]">
+            <p className="font-mono text-xs uppercase tracking-widest text-accent">
               {String(active + 1).padStart(2, "0")} / {String(n).padStart(2, "0")}
             </p>
             <h4 className="mt-2 text-lg font-semibold text-white">{current.title}</h4>

@@ -32,7 +32,7 @@ type ButtonAsButton = ButtonOwnProps &
 export type ButtonProps = ButtonAsAnchor | ButtonAsButton;
 
 const baseClasses =
-  'relative inline-flex select-none items-center justify-center rounded-pill font-medium tracking-tight ' +
+  'relative inline-flex select-none items-center justify-center rounded-control font-medium tracking-tight ' +
   'transition-[background-color,border-color,color,box-shadow,opacity] duration-fast ease-out-strong ' +
   'disabled:cursor-not-allowed disabled:opacity-70';
 
