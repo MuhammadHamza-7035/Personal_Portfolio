@@ -48,10 +48,11 @@ export default function ProfileCard({
 
   return (
     <div className="relative mx-auto w-full max-w-[340px]" style={{ perspective: 1000 }}>
-      {/* red aura */}
+      {/* red aura. inset-x-0 keeps it inside the column so it cannot widen
+          the layout viewport on phones; the blur still paints outwards. */}
       <div
         aria-hidden
-        className="pointer-events-none absolute -inset-10 -z-10 rounded-full opacity-70 blur-3xl"
+        className="pointer-events-none absolute inset-x-0 -inset-y-10 -z-10 rounded-full opacity-70 blur-3xl"
         style={{
           background:
             "radial-gradient(circle, rgba(255,31,61,0.30) 0%, rgba(255,31,61,0.08) 45%, transparent 70%)",

@@ -43,6 +43,9 @@
     background-color: rgb(var(--bg));
     -webkit-text-size-adjust: 100%;
     text-size-adjust: 100%;
+    /* Clip on the root too: body alone does not stop phones from widening
+       the layout viewport when a child overflows. */
+    overflow-x: clip;
   }
 
   body {

@@ -109,7 +109,7 @@ export default function StatsRow() {
         as="ul"
         stagger
         role="list"
-        className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3"
+        className="grid grid-cols-1 gap-3 sm:grid-cols-3 sm:gap-4"
       >
         {stats.map((stat) => (
           <Reveal as="li" key={stat.id} className="h-full">

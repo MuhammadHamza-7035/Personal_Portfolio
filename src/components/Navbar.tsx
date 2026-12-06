@@ -31,24 +31,34 @@ export default function Navbar() {
         )}
       />
 
-      <div className="container-page grid grid-cols-1 gap-3 py-3 sm:grid-cols-[1fr_auto_1fr] sm:items-center sm:py-4">
+      {/* One compact row on phones: monogram + nav pill. Roomier grid from sm up. */}
+      <div className="container-page grid grid-cols-[auto_minmax(0,1fr)] items-center gap-3 py-3 sm:grid-cols-[1fr_auto_1fr] sm:py-4">
         <Link
           to={pages.professional.path}
+          aria-label={content.name}
           className="justify-self-start rounded-sm py-1 text-base font-semibold tracking-tight text-text"
         >
-          {content.name}
+          <span aria-hidden="true" className="sm:hidden">
+            MH
+          </span>
+          <span aria-hidden="true" className="hidden sm:inline">
+            {content.name}
+          </span>
         </Link>
 
-        <nav aria-label="Primary" className="sm:justify-self-center">
+        <nav
+          aria-label="Primary"
+          className="min-w-0 justify-self-end sm:justify-self-center"
+        >
           <ul className="glass flex items-center gap-1 rounded-pill p-1">
             {pageList.map((page) => (
-              <li key={page.path} className="flex-1 sm:flex-none">
+              <li key={page.path} className="flex-none">
                 <NavLink
                   to={page.path}
                   end
                   className={({ isActive }) =>
                     cn(
-                      'relative flex min-h-10 items-center justify-center rounded-pill px-4 text-sm font-medium tracking-tight',
+                      'relative flex min-h-10 items-center justify-center rounded-pill px-2.5 text-xs font-medium tracking-tight sm:px-4 sm:text-sm',
                       'transition-[color,transform] duration-fast ease-out-strong',
                       'motion-safe:active:scale-[0.97]',
                       isActive
