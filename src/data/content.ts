@@ -247,6 +247,7 @@ export interface PageMeta {
   path: string;
   navLabel: string;
   title: string;
+  description: string;
   heading: string;
 }
 
@@ -295,18 +296,21 @@ export const pages: Record<PageKey, PageMeta> = {
     path: '/',
     navLabel: 'Professional',
     title: 'Muhammad Hamza — AI/ML Engineer',
+    description: 'Muhammad Hamza is an AI/ML engineer building scalable, efficient digital solutions through machine learning, software development, and creative problem-solving.',
     heading: 'Muhammad Hamza',
   },
   personal: {
     path: '/personal',
     navLabel: 'Personal',
     title: 'Personal — Muhammad Hamza',
+    description: 'Explore Muhammad Hamza’s interests beyond engineering, from games and animation to films, photography, languages, and books that shape his creative perspective.',
     heading: 'Personal',
   },
   contact: {
     path: '/contact',
     navLabel: 'Contact',
     title: 'Contact — Muhammad Hamza',
+    description: 'Contact Muhammad Hamza, an AI/ML engineer and computer science student, to discuss machine learning, software development, collaborations, or new opportunities.',
     heading: 'Contact',
   },
 };

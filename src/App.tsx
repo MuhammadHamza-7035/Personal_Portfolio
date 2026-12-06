@@ -25,7 +25,9 @@ function Layout() {
 
   useEffect(() => {
     const current = pageList.find((page) => page.path === location.pathname);
-    document.title = (current ?? pages.professional).title;
+    const page = current ?? pages.professional;
+    document.title = page.title;
+    document.querySelector('meta[name="description"]')?.setAttribute('content', page.description);
     window.scrollTo(0, 0);
   }, [location.pathname]);
 
