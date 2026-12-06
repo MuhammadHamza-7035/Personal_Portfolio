@@ -208,6 +208,20 @@ export interface ContactFormCopy {
     body: string;
     reset: string;
   };
+  /** Shown when the request fails or the endpoint returns a non-2xx status. */
+  error: {
+    title: string;
+    body: string;
+    retry: string;
+  };
+  /** Shown when no endpoint is configured and the mailto fallback is used. */
+  fallback: {
+    title: string;
+    body: string;
+    action: string;
+    /** Mail subject. {name} is replaced with the sender's name. */
+    subject: string;
+  };
 }
 
 export interface ContactContent {
@@ -633,8 +647,19 @@ export const content: SiteContent = {
       },
       success: {
         title: 'Message sent',
-        body: 'Thank you for getting in touch. I will get back to you as soon as possible.',
+        body: 'Your message was sent successfully. I will get back to you as soon as possible.',
         reset: 'Send another message',
+      },
+      error: {
+        title: 'Message not sent',
+        body: 'Something went wrong while sending your message. Check your connection and try again.',
+        retry: 'Try again',
+      },
+      fallback: {
+        title: 'Email draft ready',
+        body: 'This form is not connected to a server yet, so I opened your email app with your message ready to send. If nothing opened, use the button below.',
+        action: 'Open email app',
+        subject: 'Portfolio message from {name}',
       },
     },
   },

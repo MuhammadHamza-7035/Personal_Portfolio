@@ -18,7 +18,7 @@ type FieldName = 'name' | 'email' | 'message';
 type FormValues = Record<FieldName, string>;
 type FormErrors = Partial<Record<FieldName, string>>;
 type TouchedFields = Record<FieldName, boolean>;
-type Status = 'idle' | 'submitting' | 'success';
+type Status = 'idle' | 'submitting' | 'success' | 'error' | 'fallback';
 
 const FIELD_ORDER: FieldName[] = ['name', 'email', 'message'];
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
@@ -26,6 +26,29 @@ const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const EMPTY_VALUES: FormValues = { name: '', email: '', message: '' };
 const NOTHING_TOUCHED: TouchedFields = { name: false, email: false, message: false };
 const EVERYTHING_TOUCHED: TouchedFields = { name: true, email: true, message: true };
+
+/** Configured in Vercel (and .env.local for development). See README. */
+const CONTACT_ENDPOINT = (import.meta.env.VITE_CONTACT_ENDPOINT ?? '').trim();
+
+/** Bots tend to fill every field they find, including this hidden one. */
+const HONEYPOT_FIELD = '_gotcha';
+
+const MAILTO_HREF =
+  content.contact.directLines.find((line) => line.href.startsWith('mailto:'))?.href ??
+  'mailto:';
+
+function buildMailtoHref(values: FormValues): string {
+  const subject = content.contact.form.fallback.subject.replace(
+    '{name}',
+    values.name.trim(),
+  );
+  const body = `${values.message.trim()}\n\n${values.name.trim()} <${values.email.trim()}>`;
+  const separator = MAILTO_HREF.includes('?') ? '&' : '?';
+  return (
+    `${MAILTO_HREF}${separator}` +
+    `subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
+  );
+}
 
 function validateField(field: FieldName, value: string): string | undefined {
   const { errors, minMessageLength } = content.contact.form;
@@ -122,6 +145,7 @@ export default function ContactForm() {
   const nameId = useId();
   const emailId = useId();
   const messageId = useId();
+  const honeypotId = useId();
   const fieldIds: Record<FieldName, string> = {
     name: nameId,
     email: emailId,
@@ -131,18 +155,20 @@ export default function ContactForm() {
   const nameRef = useRef<HTMLInputElement>(null);
   const emailRef = useRef<HTMLInputElement>(null);
   const messageRef = useRef<HTMLTextAreaElement>(null);
-  const successRef = useRef<HTMLDivElement>(null);
+  const feedbackRef = useRef<HTMLDivElement>(null);
   const isMounted = useRef(true);
 
   const [values, setValues] = useState<FormValues>(EMPTY_VALUES);
   const [touched, setTouched] = useState<TouchedFields>(NOTHING_TOUCHED);
   const [status, setStatus] = useState<Status>('idle');
+  const [honeypot, setHoneypot] = useState('');
 
   const errors = useMemo(() => validateAll(values), [values]);
   const visibleError = (field: FieldName): string | undefined =>
     touched[field] ? errors[field] : undefined;
 
   const submitting = status === 'submitting';
+  const mailtoHref = useMemo(() => buildMailtoHref(values), [values]);
 
   useEffect(() => {
     isMounted.current = true;
@@ -151,9 +177,11 @@ export default function ContactForm() {
     };
   }, []);
 
-  // Move focus to the confirmation so keyboard and screen-reader users land on it.
+  // Move focus to the feedback so keyboard and screen-reader users land on it.
   useEffect(() => {
-    if (status === 'success') successRef.current?.focus();
+    if (status === 'success' || status === 'error' || status === 'fallback') {
+      feedbackRef.current?.focus();
+    }
   }, [status]);
 
   const focusField = (field: FieldName) => {
@@ -184,20 +212,51 @@ export default function ContactForm() {
       return;
     }
 
+    // Silently drop honeypot submissions: no request, no feedback for the bot.
+    if (honeypot.trim()) return;
+
     setStatus('submitting');
 
-    // TODO: replace with real endpoint
-    // Simulated request: waits 1 second, then always succeeds.
-    await new Promise<void>((resolve) => {
-      window.setTimeout(resolve, 1000);
-    });
+    // No endpoint configured: compose the message in the visitor's email app.
+    if (!CONTACT_ENDPOINT) {
+      if (isMounted.current) setStatus('fallback');
+      try {
+        window.location.href = mailtoHref;
+      } catch {
+        // Navigation can be blocked; the note below links to the same mailto.
+      }
+      return;
+    }
 
-    if (isMounted.current) setStatus('success');
+    try {
+      const response = await fetch(CONTACT_ENDPOINT, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          name: values.name.trim(),
+          email: values.email.trim(),
+          message: values.message.trim(),
+          [HONEYPOT_FIELD]: '',
+        }),
+      });
+
+      if (!response.ok) {
+        throw new Error(`Contact request failed with status ${response.status}`);
+      }
+
+      if (isMounted.current) setStatus('success');
+    } catch {
+      if (isMounted.current) setStatus('error');
+    }
   };
 
   const reset = () => {
     setValues(EMPTY_VALUES);
     setTouched(NOTHING_TOUCHED);
+    setHoneypot('');
     setStatus('idle');
   };
 
@@ -207,7 +266,7 @@ export default function ContactForm() {
         {status === 'success' ? (
           <motion.div
             key="success"
-            ref={successRef}
+            ref={feedbackRef}
             tabIndex={-1}
             role="status"
             {...blockMotion(reduced)}
@@ -265,6 +324,23 @@ export default function ContactForm() {
               <p role="status" aria-live="polite" className="sr-only">
                 {submitting ? form.submitting : ''}
               </p>
+
+              {/* Honeypot: invisible to people, tempting to bots. */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute h-px w-px overflow-hidden opacity-0"
+              >
+                <label htmlFor={honeypotId}>Company</label>
+                <input
+                  id={honeypotId}
+                  name={HONEYPOT_FIELD}
+                  type="text"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  value={honeypot}
+                  onChange={(event) => setHoneypot(event.target.value)}
+                />
+              </div>
 
               <fieldset
                 disabled={submitting}
@@ -371,13 +447,51 @@ export default function ContactForm() {
                   />
                 </div>
 
+                {status === 'error' ? (
+                  <div
+                    ref={feedbackRef}
+                    tabIndex={-1}
+                    role="alert"
+                    className="rounded-md border border-accent/40 bg-accent/5 p-4 focus:outline-none"
+                  >
+                    <p className="text-sm font-medium text-text">
+                      {form.error.title}
+                    </p>
+                    <p className="mt-1 text-sm text-muted">{form.error.body}</p>
+                  </div>
+                ) : null}
+
+                {status === 'fallback' ? (
+                  <div
+                    ref={feedbackRef}
+                    tabIndex={-1}
+                    role="status"
+                    className="rounded-md border border-white/10 bg-white/5 p-4 focus:outline-none"
+                  >
+                    <p className="text-sm font-medium text-text">
+                      {form.fallback.title}
+                    </p>
+                    <p className="mt-1 text-sm text-muted">
+                      {form.fallback.body}
+                    </p>
+                    <Button
+                      href={mailtoHref}
+                      variant="ghost"
+                      size="md"
+                      className="mt-4"
+                    >
+                      {form.fallback.action}
+                    </Button>
+                  </div>
+                ) : null}
+
                 <Button
                   type="submit"
                   size="lg"
                   loading={submitting}
                   className="w-full sm:w-auto sm:self-start"
                 >
-                  {form.submit}
+                  {status === 'error' ? form.error.retry : form.submit}
                 </Button>
               </fieldset>
             </form>

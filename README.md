@@ -2,6 +2,19 @@
 
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 
+## Contact form
+
+The form on `/contact` sends its fields as JSON (`name`, `email`, `message`) to the
+endpoint in `VITE_CONTACT_ENDPOINT` and only shows success on a 2xx response.
+
+- Local development: set `VITE_CONTACT_ENDPOINT` in an untracked `.env.local` file.
+- Production: add the same variable in the Vercel project settings
+  (Settings → Environment Variables), then redeploy.
+- The endpoint must accept a JSON `POST` and return a 2xx status. A Formspree form
+  URL (for example `https://formspree.io/f/<id>`) works as-is.
+- If the variable is not set, the form falls back to opening a prefilled `mailto:`
+  link and shows a note instead of pretending the message was sent.
+
 Currently, two official plugins are available:
 
 - [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
