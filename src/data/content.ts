@@ -152,11 +152,15 @@ export interface PersonalContent {
   quote: Quote;
 }
 
+export type ContactLineAction = 'call' | 'whatsapp';
+
 export interface ContactLine {
   id: string;
   label: string;
   value: string;
   href: string;
+  /** When set, the row shows an action link instead of the copy button. */
+  action?: ContactLineAction;
 }
 
 export interface ContactFormErrors {
@@ -219,6 +223,13 @@ export interface ContactContent {
   };
   currentPosition: string;
   directLines: ContactLine[];
+  /** Phone number in international digits: country code first, no +, no leading 0, no dashes. */
+  phoneInternational: string;
+  /** Accessible labels for the direct-line action links. */
+  actionLabels: {
+    call: string;
+    whatsapp: string;
+  };
   from: string;
   languages: string[];
   availableForHire: boolean;
@@ -627,14 +638,21 @@ export const content: SiteContent = {
         label: 'Phone',
         value: '0333-9818689',
         href: 'tel:0333-9818689',
+        action: 'call',
       },
       {
         id: 'line-chat',
         label: 'WhatsApp',
         value: '0333-9818689',
         href: 'https://wa.me/923339818689',
+        action: 'whatsapp',
       },
     ],
+    phoneInternational: '923339818689',
+    actionLabels: {
+      call: 'Call 0333-9818689',
+      whatsapp: 'Message on WhatsApp (opens in a new tab)',
+    },
     from: 'Peshawar, Pakistan',
     languages: ['English', 'Urdu', 'Pashto'],
     availableForHire: true,

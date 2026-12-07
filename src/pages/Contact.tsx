@@ -1,11 +1,12 @@
 import { useEffect, useRef, useState } from 'react';
 import { motion } from 'motion/react';
-import { Check, Copy } from 'lucide-react';
+import { Check, Copy, Phone } from 'lucide-react';
 import ContactForm from '../components/ContactForm';
 import IconButton from '../components/IconButton';
 import InfoCard from '../components/InfoCard';
 import Pill from '../components/Pill';
 import Reveal from '../components/Reveal';
+import { WhatsAppIcon } from '../components/icons/BrandIcons';
 import { content } from '../data/content';
 import type { ContactLine } from '../data/content';
 import { EASE_OUT, useReducedMotionSafe } from '../lib/motion';
@@ -64,13 +65,20 @@ function StatusDot({ active }: { active: boolean }) {
 
 interface DirectLineRowProps {
   line: ContactLine;
+  phoneInternational: string;
   copied: boolean;
   onCopy: () => void;
 }
 
-function DirectLineRow({ line, copied, onCopy }: DirectLineRowProps) {
+function DirectLineRow({
+  line,
+  phoneInternational,
+  copied,
+  onCopy,
+}: DirectLineRowProps) {
   const { scaleIn } = useReducedMotionSafe();
   const external = isExternalHref(line.href);
+  const action = line.action;
 
   return (
     <li className="flex items-center justify-between gap-3 py-3 first:pt-0 last:pb-0">
@@ -86,26 +94,39 @@ function DirectLineRow({ line, copied, onCopy }: DirectLineRowProps) {
         </a>
       </div>
 
-      <IconButton
-        label={`${content.contact.copyLabel} ${line.label}`}
-        onClick={onCopy}
-      >
-        <motion.span
-          key={copied ? 'copied' : 'copy'}
-          variants={scaleIn}
-          initial="hidden"
-          animate="visible"
-          className="inline-flex"
+      {action ? (
+        <IconButton
+          href={
+            action === 'call'
+              ? `tel:+${phoneInternational}`
+              : `https://wa.me/${phoneInternational}`
+          }
+          label={content.contact.actionLabels[action]}
         >
-          {copied ? <Check /> : <Copy />}
-        </motion.span>
-      </IconButton>
+          {action === 'call' ? <Phone /> : <WhatsAppIcon />}
+        </IconButton>
+      ) : (
+        <IconButton
+          label={`${content.contact.copyLabel} ${line.label}`}
+          onClick={onCopy}
+        >
+          <motion.span
+            key={copied ? 'copied' : 'copy'}
+            variants={scaleIn}
+            initial="hidden"
+            animate="visible"
+            className="inline-flex"
+          >
+            {copied ? <Check /> : <Copy />}
+          </motion.span>
+        </IconButton>
+      )}
     </li>
   );
 }
 
 function DirectLines() {
-  const { directLines, copiedLabel } = content.contact;
+  const { directLines, copiedLabel, phoneInternational } = content.contact;
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const timer = useRef<number | undefined>(undefined);
 
@@ -128,6 +149,7 @@ function DirectLines() {
           <DirectLineRow
             key={line.id}
             line={line}
+            phoneInternational={phoneInternational}
             copied={copiedId === line.id}
             onCopy={() => {
               void handleCopy(line);
