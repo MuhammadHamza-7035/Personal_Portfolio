@@ -35,7 +35,7 @@ export default function GlassCard<E extends ElementType = 'div'>({
   return (
     <Component
       className={cn(
-        'glass transition-[transform,border-color,background-color] duration-base ease-out-strong',
+        'glass transition-[transform,border-color,background-color,box-shadow] duration-base ease-out-strong',
         paddingClasses[padding],
         hoverLift &&
           'motion-safe:[@media(hover:hover)]:hover:-translate-y-1 [@media(hover:hover)]:hover:border-white/20',

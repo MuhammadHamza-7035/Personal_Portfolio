@@ -147,6 +147,38 @@
     @apply inline-flex items-center rounded-pill border bg-white/5 px-3 py-1.5 font-mono text-label text-muted;
     letter-spacing: 0.04em;
   }
+
+  /* Ticket card: semicircular cut-outs on both edges at the dashed divider.
+     The cut-outs are real (masked) holes, so the page background shows through.
+     --ticket-notch-y must match the divider's offset from the card's top edge. */
+  .ticket-card {
+    --ticket-notch: 10px;
+    --ticket-notch-y: 136px;
+    -webkit-mask-image:
+      radial-gradient(
+        circle at 0 var(--ticket-notch-y),
+        transparent calc(var(--ticket-notch) - 0.5px),
+        #000 calc(var(--ticket-notch) + 0.5px)
+      ),
+      radial-gradient(
+        circle at 100% var(--ticket-notch-y),
+        transparent calc(var(--ticket-notch) - 0.5px),
+        #000 calc(var(--ticket-notch) + 0.5px)
+      );
+    -webkit-mask-composite: source-in;
+    mask-image:
+      radial-gradient(
+        circle at 0 var(--ticket-notch-y),
+        transparent calc(var(--ticket-notch) - 0.5px),
+        #000 calc(var(--ticket-notch) + 0.5px)
+      ),
+      radial-gradient(
+        circle at 100% var(--ticket-notch-y),
+        transparent calc(var(--ticket-notch) - 0.5px),
+        #000 calc(var(--ticket-notch) + 0.5px)
+      );
+    mask-composite: intersect;
+  }
 }
 
 /* Reduced motion: no movement, only short opacity/colour fades. */

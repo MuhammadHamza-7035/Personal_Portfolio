@@ -29,6 +29,8 @@ export interface ExperienceItem {
 export interface SkillGroup {
   id: string;
   label: string;
+  /** Short neutral sentence shown on the active category card. */
+  description: string;
   tags: string[];
 }
 
@@ -38,6 +40,10 @@ export interface Certification {
   issuer: string;
   year: string;
   credentialUrl: string;
+  /** Short monochrome mark shown in the ticket logo tile, e.g. "IBM" or "G". */
+  logoText: string;
+  /** Optional path to a monochrome logo in public/, shown instead of logoText. */
+  logoImage?: string;
 }
 
 export interface Project {
@@ -270,6 +276,7 @@ export interface UiStrings {
   goToItem: string;
   code: string;
   viewCredential: string;
+  verified: string;
   footerNote: string;
 }
 
@@ -312,7 +319,7 @@ export const pages: Record<PageKey, PageMeta> = {
     path: '/',
     navLabel: 'Professional',
     title: 'Muhammad Hamza — AI/ML Engineer',
-    description: 'Muhammad Hamza is an AI/ML engineer building scalable, efficient digital solutions through machine learning, software development, and creative problem-solving.',
+    description: 'Muhammad Hamza is an AI/ML engineer and Flutter Developer building scalable, efficient digital solutions through machine learning, software development, and creative problem-solving.',
   },
   personal: {
     path: '/personal',
@@ -339,7 +346,7 @@ export const pageList: PageMeta[] = [
 ------------------------------------------------------------------- */
 export const content: SiteContent = {
   hero: {
-    flipRole: ['AI / ML', 'Engineer'],
+    flipRole: ['AI/ML', 'Engineer'],
   },
   statLabels: {
     age: 'AGE',
@@ -350,7 +357,7 @@ export const content: SiteContent = {
   handle: '@muhammadhamza-7035',
   role: 'AI/ML Engineer',
   status: 'Online',
-  bio: "Hello I'm a passionate AI/ML engineer dedicated to building scalable and efficient digital solutions. I blend technical precision with creative problem-solving.",
+  bio: "Hello I'm a passionate AI engineer and Flutter Developer dedicated to building scalable and efficient digital solutions. I blend technical precision with creative problem-solving.",
 
   // Stats. Replace with plain numbers as strings, e.g. "24".
   age: '24',
@@ -423,23 +430,44 @@ export const content: SiteContent = {
   skills: [
     {
       id: 'skills-1',
-      label: 'Programming Languages & Frameworks',
-      tags: ['C & C++', 'Python', 'JavaScript', 'Java'],
+      label: 'Programming Languages',
+      description: 'Programming in C & C++, Python, JavaScript, Java, and Dart.',
+      tags: ['C & C++', 'Python', 'JavaScript', 'Java', 'Dart'],
     },
     {
       id: 'skills-2',
-      label: 'Machine Learning & AI',
-      tags: ['Machine Learning', 'Deep Learning', 'Neural Networks', 'TensorFlow'],
+      label: 'Machine Learning Libraries',
+      description:
+        'Data analysis and plotting with Pandas, Numpy, Scikit-learn, Seaborn, and Matplotlib.',
+      tags: ['Pandas', 'Numpy', 'Matplotlib', 'Scikit-learn', 'Seaborn'],
     },
     {
       id: 'skills-3',
-      label: 'Web & App Development',
-      tags: ['HTML', 'CSS', 'JavaScript', 'React', 'Node.js', 'Express', 'MongoDB', 'Flutter'],
+      label: 'Artificial Intelligence',
+      description:
+        'Building with Agentic AI, RAG, GenAI, and Foundationas and Schema Development.',
+      tags: ['Agentic AI', 'RAG', 'GenAI', 'Foundationas and Schema Development'],
     },
     {
       id: 'skills-4',
-      label: 'Data Analysis & Visualization',
-      tags: ['Pandas', 'NumPy', 'Matplotlib', 'Seaborn'],
+      label: 'Mobile Development',
+      description:
+        'Flutter apps built with Riverpod, Clean Architecture, and MVVM, designed in Figma.',
+      tags: ['Flutter', 'Riverpod', 'Figma', 'Clean Architecture', 'MVVM'],
+    },
+    {
+      id: 'skills-5',
+      label: 'Backend, Cloud & APIs',
+      description:
+        'Backends on Firebase, Supabase, and FastAPI, connected through REST APIs.',
+      tags: ['Firebase', 'Supabase', 'FastAPI', 'REST APIs'],
+    },
+    {
+      id: 'skills-6',
+      label: 'DevOps, CI/CD & Version Control',
+      description:
+        'Docker and Linux environments, with CI/CD through Git and Github.',
+      tags: ['Docker', 'Linux', 'CI/CD', 'Git', 'Github'],
     },
   ],
 
@@ -449,56 +477,67 @@ export const content: SiteContent = {
       title: 'IBM AI Engineering',
       issuer: 'IBM',
       year: '2025',
-      credentialUrl: 'https://[credential-link].example',
+      credentialUrl: 'https://www.coursera.org/account/accomplishments/specialization/15KBDKHYD4PP',
+      logoText: 'IBM',
     },
     {
       id: 'cert-2',
       title: 'IBM AI Developer',
       issuer: 'IBM',
       year: '2025',
-      credentialUrl: 'https://[credential-link].example',
+      credentialUrl: 'https://www.coursera.org/account/accomplishments/specialization/QNI9DZ0M95D5',
+      logoText: 'IBM',
     },
     {
       id: 'cert-3',
       title: 'Crash Course on Python',
-      issuer: 'Coursera',
-      year: '2023',
-      credentialUrl: 'https://[credential-link].example',
+      issuer: 'Google',
+      year: '2025',
+      credentialUrl: 'https://www.coursera.org/account/accomplishments/verify/P71QSV6WUR9Q',
+      logoText: 'G',
+    },
+    {
+      id: 'cert-4',
+      title: 'Data Analytics Foundations',
+      issuer: 'IBM',
+      year: '2025',
+      credentialUrl: 'https://www.coursera.org/account/accomplishments/verify/KDY31EKPWTPN',
+      logoText: 'IBM',
     },
   ],
 
   projects: [
     {
       id: 'project-1',
-      title: 'Gaming Benchmark Estimator',
-      description: 'A small project that estimates the performance of gaming benchmarks using machine learning techniques. It analyzes various parameters and predicts the expected benchmark scores for different hardware configurations.',
-      tags: ['Python', 'ML', 'Matplotlib'],
-      repoUrl: 'https://github.com/[username]/[repo-name]',
-      image: '/images/p1.jpg',
+      title: 'SyncLeaf: A Field Data Collection App',
+      description: 'An offline-first form builder and field data collection app, built with Flutter for healthcare workers and field researchers who work with unreliable internet',
+      tags: ['Flutter', 'Dart', 'Firebase'],
+      repoUrl: 'https://github.com/MuhammadHamza-7035/SyncLeaf',
+      image: '/images/p4.jpg',
     },
     {
       id: 'project-2',
-      title: 'Movie WatchList App',
-      description: 'University Project for Database Management System using Python and MySQL',
-      tags: ['MySQL', 'Python', 'Flask'],
-      repoUrl: 'https://github.com/[username]/[repo-name]',
-      image: '/images/p2.webp',
+      title: 'Gaming Benchmark Estimator',
+      description: 'A small project that estimates the performance of gaming benchmarks using machine learning techniques. It analyzes various parameters and predicts the expected benchmark scores for different hardware configurations.',
+      tags: ['Python', 'ML','Numpy', 'Pandas', 'Scikit-learn', 'Matplotlib'],
+      repoUrl: 'https://github.com/MuhammadHamza-7035/Gaming-Benchmark-Estimator',
+      image: '/images/p1.jpg',
     },
     {
       id: 'project-3',
-      title: 'Artistic Style MediaPlayer',
-      description: 'University Project for java. A simple media player having artistic style.',
-      tags: ['Java', 'JavaFX', 'UI/UX'],
-      repoUrl: 'https://github.com/[username]/[repo-name]',
-      image: '/images/p3.webp',
+      title: 'Movie WatchList App',
+      description: 'University Project for Database Management System using Python and MySQL',
+      tags: ['MySQL', 'Python', 'Flask'],
+      repoUrl: 'https://github.com/MuhammadHamza-7035/MovieWatchlist-App',
+      image: '/images/p2.webp',
     },
     {
       id: 'project-4',
-      title: 'FieldSync: A Field Data Collection App',
-      description: 'A mobile application for collecting and managing field data offline, with synchronization capabilities when an internet connection is available. It is designed for use in remote areas where connectivity may be limited.',
-      tags: ['React Native', 'Firebase', 'Mapbox'],
-      repoUrl: 'https://github.com/[username]/[repo-name]',
-      image: '/images/p4.jpg',
+      title: 'Artistic Style MediaPlayer',
+      description: 'University Project for java. A simple media player having artistic style.',
+      tags: ['Java', 'JavaFX', 'UI/UX'],
+      repoUrl: 'https://github.com/MuhammadHamza-7035/Artistic-Music-Player',
+      image: '/images/p3.webp',
     },
   ],
 
@@ -545,6 +584,8 @@ export const content: SiteContent = {
       { id: 'plan-play-4', title: 'Katana Zero', note: 'Intense and Challenging'},
       { id: 'plan-play-5', title: 'Resident Evil', note: 'Horror and Survival'},
       { id: 'plan-play-6', title: 'Blue Prince', note: 'Action and Adventure' },
+      { id: 'plan-play-7', title: 'Crimson Desert', note: 'Adeventure and Exploration' },
+      { id: 'plan-play-8', title: 'Demon Souls', note: 'Challenging Soulsborne' },
     ],
     planToWatchAnimation: [
       { id: 'plan-anim-1', title: 'Samurai Champloo', note: 'Unique Style and Story' },
@@ -552,6 +593,9 @@ export const content: SiteContent = {
       { id: 'plan-anim-3', title: 'Wildwood', note: 'Laika Studio best work' },
       { id: 'plan-anim-4', title: 'The Iron Giant', note: 'Classic' },
       { id: 'plan-anim-5', title: 'Legend of Vox Machina', note: 'Interesting' },
+      { id: 'plan-anim-5', title: 'Monster', note: 'Exceptional Story' },
+      { id: 'plan-anim-5', title: 'Coyote vs. Acme', note: 'Funny and Faithful to the Classics' },
+      { id: 'plan-anim-5', title: 'Ray Gunn', note: 'Beautiful Animation and Interesting Story' },
     ],
     planToWatchMoviesTv: [
       { id: 'plan-mtv-1', title: 'The Mandalorian', note: 'Great Star Wars Content'},
@@ -607,7 +651,7 @@ export const content: SiteContent = {
         { id: 'book-4', title: 'The Art of War', author: 'Sun Tzu', status: 'reading' },
         { id: 'book-5', title: 'Deep Work', author: 'Cal Newport', status: 'want-to-read' },
       ],
-      
+
     },
     quote: {
       text: 'A fool who knows he is a fool is wiser than a fool who thinks himself wise.',
@@ -736,6 +780,7 @@ export const content: SiteContent = {
     goToItem: 'Go to {item}',
     code: 'Code',
     viewCredential: 'View credential',
+    verified: 'Verified',
     footerNote: 'All rights reserved.',
   },
 };
